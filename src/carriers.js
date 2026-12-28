@@ -1,0 +1,138 @@
+/**
+ * Verified 24/7 Emergency Medical Assistance hotlines for Canadian Visitors to Canada
+ * and Super Visa insurers (sourced from official 2026 Canadian policy wordings).
+ */
+export const CANADIAN_INSURERS = [
+  {
+    id: "rimi",
+    name: "RIMI Secure Travel",
+    assistanceName: "MSH Assistance (24/7)",
+    tollFree: "+1-855-471-4321",
+    collect: "+1-437-567-9642",
+    callRule: "Call before treatment or within 24h of hospital admission (80% / $25K cap if unnotified).",
+  },
+  {
+    id: "allianz",
+    name: "Allianz Global Assistance",
+    assistanceName: "Allianz 24/7 Emergency Care",
+    tollFree: "1-800-995-1662",
+    collect: "+1-519-742-9013",
+    callRule: "Call 24/7 before hospital admission or surgery for direct billing coordination.",
+  },
+  {
+    id: "gms",
+    name: "GMS (Group Medical Services)",
+    assistanceName: "GMS Travel Assistance (Robin Assist)",
+    tollFree: "1-800-459-6604",
+    collect: "+1-905-762-5196",
+    callRule: "Call 24/7 as soon as possible before emergency hospital admission.",
+  },
+  {
+    id: "manulife",
+    name: "Manulife Visitors to Canada",
+    assistanceName: "Active Care Management (ACM)",
+    tollFree: "1-877-882-2957",
+    collect: "+1-519-251-7856",
+    callRule: "Call within 24h of hospitalization or face a 20% co-insurance reduction.",
+  },
+  {
+    id: "21st-century",
+    name: "21st Century Travel Insurance",
+    assistanceName: "Active Care Management (ACM)",
+    tollFree: "1-877-882-2957",
+    collect: "+1-519-251-7856",
+    callRule: "Call prior to treatment or hospitalization (20% reduction if unnotified).",
+  },
+  {
+    id: "msh",
+    name: "MSH International (Discover Canada)",
+    assistanceName: "Intrepid 24/7 / MSH Assistance",
+    tollFree: "+1-800-203-8508",
+    collect: "+1-416-646-3107",
+    callRule: "Call 24/7 before hospital admission or diagnostic scans for direct-pay setup.",
+  },
+  {
+    id: "tugo",
+    name: "TuGo (iA Travel Insurance)",
+    assistanceName: "TuGo 24/7 Emergency Assistance",
+    tollFree: "+1-800-533-8718",
+    collect: "+1-604-278-4108",
+    callRule: "Call within 48h of hospital admission; use Maple telemedicine for minor urgent care.",
+  },
+  {
+    id: "travelance",
+    name: "Travelance (Essential / Premier)",
+    assistanceName: "Travelance 24/7 Assistance",
+    tollFree: "1-855-883-6479",
+    collect: "1-855-883-6479",
+    callRule: "Call before treatment to avoid a 20%–30% co-insurance reduction.",
+  },
+  {
+    id: "jf",
+    name: "JF Insurance / JF Royal",
+    assistanceName: "Ontime Care Worldwide (OTCWW)",
+    tollFree: "1-866-209-5804",
+    collect: "+1-905-707-9555",
+    callRule: "Call Ontime Care before treatment (unnotified claims can cap at 70%).",
+  },
+  {
+    id: "dtgi",
+    name: "Destination Travel Group (DTGI)",
+    assistanceName: "Global Excel Management 24/7",
+    tollFree: "1-855-337-3532",
+    collect: "+1-819-742-1096",
+    callRule: "Call within 24h of hospital admission (20% reduction if unnotified).",
+  },
+  {
+    id: "trustone",
+    name: "TruStone Health (Ingle / Empire)",
+    assistanceName: "Trident Global Assistance",
+    tollFree: "1-833-370-8777",
+    collect: "+1-416-814-7615",
+    callRule: "Call within 48h of any hospital, clinic, or doctor visit.",
+  },
+  {
+    id: "2visitcanada",
+    name: "2 Visit Canada",
+    assistanceName: "MSH Assistance (24/7)",
+    tollFree: "+1-800-203-8508",
+    collect: "+1-416-646-3107",
+    callRule: "Call within 24h of hospital admission and before surgery, MRI, or CT scans.",
+  },
+  {
+    id: "insurecanada",
+    name: "Insure Canada",
+    assistanceName: "MSH Assistance (24/7)",
+    tollFree: "+1-800-203-8508",
+    collect: "+1-416-646-3107",
+    callRule: "Call within 24h of hospital admission and before surgery, MRI, or CT scans.",
+  },
+  {
+    id: "travcare",
+    name: "Travcare",
+    assistanceName: "Travcare 24/7 Assistance",
+    tollFree: "+1-800-203-8508",
+    collect: "+1-416-646-3107",
+    callRule: "Call before hospital admission or invasive diagnostic procedures.",
+  },
+  {
+    id: "travelshield",
+    name: "Travel Shield (Berkley / Starr)",
+    assistanceName: "Travel Shield 24/7 Assistance",
+    tollFree: "1-855-200-8472",
+    collect: "1-855-200-8472",
+    callRule: "Call 24/7 before hospital admission or major diagnostic scans.",
+  },
+  {
+    id: "none",
+    name: "Not bought yet / Other Canadian insurer",
+    assistanceName: "Verify 24/7 number on your policy certificate",
+    tollFree: "Write insurer hotline before travel",
+    collect: "",
+    callRule: "Always carry your insurer 24/7 claim line beside your passport in Canada.",
+  },
+];
+
+export function getInsurerById(id) {
+  return CANADIAN_INSURERS.find((item) => item.id === id) || CANADIAN_INSURERS[0];
+}
