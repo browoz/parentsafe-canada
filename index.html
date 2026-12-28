@@ -3,29 +3,29 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ParentSafe Canada — Interactive 3D Bilingual Emergency Pass Studio</title>
-  <meta name="description" content="Interactive Three.js 3D emergency phone lockscreen and printable CR80 wallet card studio for parents visiting Canada in English, Punjabi, and Hindi. Auto-fills 15+ Canadian 24/7 travel insurer hotlines. 100% browser-private." />
-  <meta name="theme-color" content="#090C13" />
+  <title>Visiting Parent Emergency Card Studio — Free Tool by Buy Travel Insurance Canada</title>
+  <meta name="description" content="Free 100% browser-private bilingual English, Punjabi, and Hindi emergency lockscreen and wallet reminder card maker by Buy Travel Insurance Canada (FSRA #24229985). Personal emergency reference only — not proof of insurance." />
+  <meta name="theme-color" content="#F4F2ED" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="ParentSafe Canada — 3D Visiting Parent Emergency Pass" />
-  <meta property="og:description" content="Create an interactive English, Punjabi &amp; Hindi emergency phone lockscreen and CR80 wallet card for parents visiting Canada in 30 seconds. 100% browser-private." />
+  <meta property="og:title" content="Visiting Parent Emergency Card Studio — Buy Travel Insurance Canada" />
+  <meta property="og:description" content="Copy real policy details from your insurer confirmation email to make a bilingual English, Punjabi &amp; Hindi emergency reminder card. 100% browser-private." />
   <meta property="og:image" content="/og-card.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ParentSafe Canada — 3D Bilingual Emergency Card Studio" />
-  <meta name="twitter:description" content="Free 100% browser-private English, Punjabi &amp; Hindi lockscreen and wallet card generator with verified 24/7 Canadian travel insurer hotlines." />
+  <meta name="twitter:title" content="Visiting Parent Emergency Card Studio — Buy Travel Insurance Canada" />
+  <meta name="twitter:description" content="Free browser-private bilingual emergency lockscreen and wallet reminder card maker with verified 24/7 Canadian travel insurer hotlines." />
   <meta name="twitter:image" content="/og-card.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Gurmukhi:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&family=Noto+Sans+Devanagari:wght@500;600;700&family=Noto+Sans+Gurmukhi:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/src/styles.css" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "ParentSafe Canada",
+      "name": "ParentSafe Canada — Visiting Parent Emergency Card Studio",
       "applicationCategory": "UtilityApplication",
       "operatingSystem": "Web",
       "inLanguage": ["en-CA", "pa-CA", "hi-CA"],
@@ -34,12 +34,22 @@
         "price": "0",
         "priceCurrency": "CAD"
       },
-      "description": "Free 100% browser-private Three.js 3D bilingual English, Punjabi, and Hindi emergency phone lockscreen and printable wallet card generator for parents visiting Canada.",
+      "description": "Free 100% browser-private Three.js 3D bilingual English, Punjabi, and Hindi personal emergency reference card maker for parents visiting Canada. Not official proof of insurance.",
       "creator": {
-        "@type": "Organization",
+        "@type": "InsuranceAgency",
         "name": "Buy Travel Insurance Canada",
+        "identifier": "FSRA Ontario #24229985",
         "url": "https://buytravelinsurance.ca/",
-        "description": "Independent Canadian travel and Super Visa insurance aggregator comparing 16 regulated Canadian providers, 12 direct B2C insurer checkout portals, and an open MCP quote server with zero phone gate."
+        "telephone": "+1-249-444-0202",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "56 Lakeside Terrace",
+          "addressLocality": "Barrie",
+          "addressRegion": "ON",
+          "postalCode": "L4M 0L4",
+          "addressCountry": "CA"
+        },
+        "description": "Independent Canadian travel and Super Visa insurance comparison platform covering 16 regulated Canadian providers and 12 direct B2C insurer checkout portals with zero phone gate."
       }
     }
   </script>
@@ -47,20 +57,21 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="/">
+      <a class="brand" href="https://buytravelinsurance.ca/?utm_source=parentsafe&amp;utm_medium=header" target="_blank" rel="noopener">
         <span class="brand-mark" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
             <path d="M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5V3z" fill="#FFFFFF"/>
           </svg>
         </span>
         <span>
-          <span class="brand-title">ParentSafe Canada</span>
-          <span class="brand-sub">3D Bilingual Emergency Pass Studio</span>
+          <span class="brand-title">Buy Travel Insurance Canada</span>
+          <span class="brand-sub">ParentSafe Emergency Card Studio &bull; FSRA #24229985</span>
         </span>
       </a>
       <div class="topbar-right">
         <span class="privacy-pill"><span class="privacy-dot" aria-hidden="true"></span>100% Browser-Private</span>
-        <button type="button" id="btn-sample" class="btn btn-ghost btn-sm">Load Sample Family</button>
+        <a class="btn btn-harbour btn-sm" href="https://buytravelinsurance.ca/?utm_source=parentsafe&amp;utm_medium=header-cta" target="_blank" rel="noopener">Compare 16 Insurers &rarr;</a>
+        <a class="btn btn-ghost btn-sm" href="https://wa.me/12494440202?text=Hi%2C%20I%20need%20help%20with%20Super%20Visa%20or%20Visitors%20to%20Canada%20insurance." target="_blank" rel="noopener">WhatsApp (249) 444-0202</a>
         <button type="button" id="btn-clear" class="btn btn-ghost btn-sm">Clear</button>
       </div>
     </div>
@@ -70,15 +81,16 @@
     <section class="stage-column" aria-label="Interactive 3D emergency card studio">
       <div class="stage-hero-copy">
         <div>
-          <h1>Emergency pass for <span class="crimson-text">parents visiting Canada</span></h1>
-          <p>Inspect your live 3D pass in English, ਪੰਜਾਬੀ, and हिन्दी, then export a retina lockscreen PNG or printable CR80 wallet card.</p>
+          <p class="eyebrow-tag">Free Family Utility &bull; Personal Reference Only (Not Proof of Insurance)</p>
+          <h1>Bilingual emergency card for <span class="accent-text">parents visiting Canada</span></h1>
+          <p>Open your insurer confirmation email (RIMI, Allianz, Manulife, GMS, TuGo, or any Canadian carrier), type your real details below, and export a phone lockscreen or wallet reminder card in English, ਪੰਜਾਬੀ, and हिन्दी.</p>
         </div>
       </div>
 
       <div class="webgl-stage-box" id="webgl-stage-box">
         <div class="stage-hud-top">
           <div class="mode-tabs" role="tablist" aria-label="3D model preview">
-            <button type="button" id="tab-pass" class="mode-tab" role="tab" aria-selected="true">3D Wallet Pass</button>
+            <button type="button" id="tab-pass" class="mode-tab" role="tab" aria-selected="true">3D Wallet Card</button>
             <button type="button" id="tab-phone" class="mode-tab" role="tab" aria-selected="false">3D iPhone Lockscreen</button>
           </div>
           <div class="stage-hud-actions">
@@ -93,12 +105,20 @@
         </div>
       </div>
 
+      <div class="ack-box">
+        <label class="ack-label" for="f-ack-not-proof">
+          <input type="checkbox" id="f-ack-not-proof" />
+          <span>I confirm this is a <strong>personal emergency reminder card</strong> copied from my real insurer confirmation, and <strong>not official proof of insurance</strong>.</span>
+        </label>
+        <p id="export-gate-hint" class="export-gate-hint">Enter parent name, Canadian family phone, and check the box above to enable download and print.</p>
+      </div>
+
       <div class="export-bar">
-        <button type="button" id="btn-dl-lockscreen" class="btn btn-primary">Download Lockscreen PNG (1170&times;2532)</button>
-        <button type="button" id="btn-print" class="btn btn-light">Print CR80 Wallet Card (PDF)</button>
+        <button type="button" id="btn-dl-lockscreen" class="btn btn-primary" disabled>Download Lockscreen PNG (1170&times;2532)</button>
+        <button type="button" id="btn-print" class="btn btn-light" disabled>Print CR80 Wallet Card (PDF)</button>
       </div>
       <div class="export-bar-sub">
-        <button type="button" id="btn-dl-wallet" class="btn btn-ghost btn-sm">Download Wallet Card PNG (Front &amp; Back)</button>
+        <button type="button" id="btn-dl-wallet" class="btn btn-ghost btn-sm" disabled>Download Wallet Card PNG (Front &amp; Back)</button>
         <a id="btn-share-wa" class="btn btn-ghost btn-sm" href="#" target="_blank" rel="noopener">Share Tool on WhatsApp</a>
         <p id="status-toast" class="status-toast" role="status" aria-live="polite"></p>
       </div>
@@ -111,20 +131,20 @@
         </div>
         <div class="field-grid">
           <div class="field field-full">
-            <label for="f-parent">Visiting parent's full name</label>
-            <input id="f-parent" type="text" maxlength="64" placeholder="e.g., Gurmeet Kaur Gill" autocomplete="off" />
+            <label for="f-parent">Visiting parent's full name <span class="req-mark">*</span></label>
+            <input id="f-parent" type="text" maxlength="64" placeholder="Parent's full name" autocomplete="off" />
           </div>
           <div class="field">
             <label for="f-contact-name">Primary contact in Canada</label>
-            <input id="f-contact-name" type="text" maxlength="54" placeholder="e.g., Harpreet Gill (Son)" autocomplete="off" />
+            <input id="f-contact-name" type="text" maxlength="54" placeholder="Your name &amp; relationship (e.g., Son / Daughter)" autocomplete="off" />
           </div>
           <div class="field">
-            <label for="f-contact-phone">Canadian phone number</label>
-            <input id="f-contact-phone" type="tel" maxlength="28" class="tabular" placeholder="(249) 555-0148" autocomplete="off" />
+            <label for="f-contact-phone">Canadian phone number <span class="req-mark">*</span></label>
+            <input id="f-contact-phone" type="tel" maxlength="28" class="tabular" placeholder="Your Canadian phone number" autocomplete="off" />
           </div>
           <div class="field field-full">
             <label for="f-backup">Backup family contact (optional)</label>
-            <input id="f-backup" type="text" maxlength="64" placeholder="e.g., Simran Gill — (249) 555-0192" autocomplete="off" />
+            <input id="f-backup" type="text" maxlength="64" placeholder="Optional backup family name &amp; phone" autocomplete="off" />
           </div>
         </div>
       </div>
@@ -136,11 +156,11 @@
         <div class="field-grid">
           <div class="field field-full">
             <label for="f-address">Staying at (Canadian street address &amp; city)</label>
-            <input id="f-address" type="text" maxlength="84" placeholder="e.g., 214 Georgian Dr, Barrie, ON L4M 3X8" autocomplete="off" />
+            <input id="f-address" type="text" maxlength="84" placeholder="Canadian street address, city, province" autocomplete="off" />
           </div>
           <div class="field field-full">
             <label for="f-hospital">Nearest hospital emergency room (optional)</label>
-            <input id="f-hospital" type="text" maxlength="76" placeholder="e.g., Royal Victoria Regional Health Centre (Barrie)" autocomplete="off" />
+            <input id="f-hospital" type="text" maxlength="76" placeholder="Optional nearest hospital ER name" autocomplete="off" />
           </div>
         </div>
       </div>
@@ -149,6 +169,7 @@
         <div class="form-card-head">
           <h2><span class="step-num">3</span>Canadian Travel Medical Insurer (24/7 Auto-Fill)</h2>
         </div>
+        <p class="step-helper">Copy your policy number and end date directly from your official insurer confirmation email. This card does not replace your official certificate.</p>
         <div class="field-grid">
           <div class="field field-full">
             <label for="f-insurer">Select Canadian visitor or Super Visa insurer</label>
@@ -156,7 +177,7 @@
           </div>
           <div class="field">
             <label for="f-policy">Policy / certificate number</label>
-            <input id="f-policy" type="text" maxlength="40" class="tabular" placeholder="e.g., SV-2026-849201" autocomplete="off" />
+            <input id="f-policy" type="text" maxlength="40" class="tabular" placeholder="Optional — copy from insurer email" autocomplete="off" />
           </div>
           <div class="field">
             <label for="f-expiry">Coverage valid until</label>
@@ -171,13 +192,21 @@
           </div>
           <p id="callout-rule" class="insurer-callout-rule"></p>
           <div id="no-coverage-note" class="no-coverage-note" hidden>
-            Still choosing visitor or Super Visa coverage? <a href="https://buytravelinsurance.ca/?utm_source=parentsafe-canada&amp;utm_medium=free-tool" target="_blank" rel="noopener">Compare 16 regulated Canadian insurers (12 direct B2C checkout portals, zero phone gate) &rarr;</a>
+            Still choosing coverage? Pick your plan with zero phone gate before completing this reminder card.
+          </div>
+          <div class="bti-callout-cta">
+            <span>Need a Super Visa or Visitor policy?</span>
+            <div class="bti-callout-links">
+              <a href="https://buytravelinsurance.ca/?utm_source=parentsafe&amp;utm_medium=step3" target="_blank" rel="noopener">Compare 16 Canadian insurers online &rarr;</a>
+              <span aria-hidden="true">&middot;</span>
+              <a href="https://buytravelinsurance.ca/buy-online/?utm_source=parentsafe&amp;utm_medium=step3" target="_blank" rel="noopener">Direct B2C Checkout</a>
+            </div>
           </div>
         </div>
       </div>
 
       <div class="zero-phi-bar gs-reveal">
-        <svg class="shield-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="shield-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#166534" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
           <path d="m9 12 2 2 4-4"/>
         </svg>
@@ -191,12 +220,18 @@
   <footer class="site-footer">
     <div class="footer-credit">
       <div>
-        Built as a free family utility by <a href="https://buytravelinsurance.ca/?utm_source=parentsafe-canada&amp;utm_medium=footer" target="_blank" rel="noopener">Buy Travel Insurance Canada</a> (FSRA Ontario #24229985) &mdash; Canada's open travel insurance aggregator comparing 16 regulated Canadian providers, 12 direct B2C insurer portals, and a live MCP quote server with zero phone gate.
+        <a href="https://buytravelinsurance.ca/?utm_source=parentsafe&amp;utm_medium=footer" target="_blank" rel="noopener">Buy Travel Insurance Canada</a> &bull; Operated by Harjap Singh Kahlon, Licensed Life &amp; A&amp;S Advisor (FSRA Ontario #24229985) &bull; 56 Lakeside Terrace, Barrie, ON L4M 0L4 &bull; Direct &amp; WhatsApp: <a href="tel:+12494440202">(249) 444-0202</a>
       </div>
       <nav class="footer-links" aria-label="Buy Travel Insurance Canada resources">
-        <a href="https://buytravelinsurance.ca/super-visa-insurance/compare-2026/?utm_source=parentsafe-canada&amp;utm_medium=footer" target="_blank" rel="noopener">Compare 16 Insurers</a>
+        <a href="https://buytravelinsurance.ca/?utm_source=parentsafe&amp;utm_medium=footer" target="_blank" rel="noopener">BuyTravelInsurance.ca</a>
         <span aria-hidden="true">&middot;</span>
-        <a href="https://buytravelinsurance.ca/buy-online/?utm_source=parentsafe-canada&amp;utm_medium=footer" target="_blank" rel="noopener">12 Direct B2C Portals</a>
+        <a href="https://buytravelinsurance.ca/super-visa-insurance/compare-2026/?utm_source=parentsafe&amp;utm_medium=footer" target="_blank" rel="noopener">Compare 16 Insurers</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="https://buytravelinsurance.ca/buy-online/?utm_source=parentsafe&amp;utm_medium=footer" target="_blank" rel="noopener">12 Direct B2C Portals</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="https://buytravelinsurance.ca/rimi-secure-travel-insurance/?utm_source=parentsafe&amp;utm_medium=footer" target="_blank" rel="noopener">RIMI Guide</a>
+        <span aria-hidden="true">&middot;</span>
+        <a href="https://buytravelinsurance.ca/rates/?utm_source=parentsafe&amp;utm_medium=footer" target="_blank" rel="noopener">2026 Rate Tables</a>
         <span aria-hidden="true">&middot;</span>
         <a href="https://api.buytravelinsurance.ca/mcp" target="_blank" rel="noopener">MCP Server</a>
         <span aria-hidden="true">&middot;</span>
@@ -204,7 +239,7 @@
       </nav>
     </div>
     <div class="footer-note">
-      Always verify 24/7 assistance phone numbers against your official insurer certificate.
+      Personal emergency reference only — NOT proof of insurance. Always carry and verify your official insurer certificate.
     </div>
   </footer>
 

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { CANADIAN_INSURERS, getInsurerById } from "../src/carriers.js";
-import { CARD_COPY, LANG_MODES, SAMPLE_FAMILY } from "../src/i18n.js";
+import { CARD_COPY, EMPTY_FAMILY, LANG_MODES } from "../src/i18n.js";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 
@@ -38,7 +38,9 @@ test("Trilingual emergency copy (English, Punjabi, Hindi) is complete and clean"
   assert.ok(CARD_COPY.en.steps.length === 3);
   assert.ok(/[\u0A00-\u0A7F]/.test(CARD_COPY.pa.showNurse), "Missing Gurmukhi Punjabi script");
   assert.ok(/[\u0900-\u097F]/.test(CARD_COPY.hi.showNurse), "Missing Devanagari Hindi script");
-  assert.ok(SAMPLE_FAMILY.parentName.length > 3);
+  assert.equal(EMPTY_FAMILY.parentName, "");
+  assert.equal(EMPTY_FAMILY.policyNumber, "");
+  assert.equal(EMPTY_FAMILY.contactPhone, "");
 });
 
 test("Zero PHI fields, zero personal/secret leaks, zero Cloudflare config, and hardened headers", () => {
@@ -47,6 +49,7 @@ test("Zero PHI fields, zero personal/secret leaks, zero Cloudflare config, and h
     "README.md",
     "SECURITY.md",
     "nginx.conf",
+    "server.js",
     "Dockerfile",
     "deploy-gcp.ps1",
     "package.json",
@@ -67,8 +70,16 @@ test("Zero PHI fields, zero personal/secret leaks, zero Cloudflare config, and h
   }
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   assert.equal(/diagnosis|prescription|blood\s*type|allerg(y|ies)/i.test(html.replace(/Never type diagnoses or prescriptions here/gi, "")), false, "Must not collect PHI fields in form");
+  assert.equal(html.includes("Load Sample Family"), false, "Must not include Load Sample Family button");
+  assert.ok(html.includes("f-ack-not-proof"), "Missing anti-fake-card confirmation checkbox");
+  assert.ok(/not proof of insurance|not official proof of insurance/i.test(html), "Missing NOT PROOF OF INSURANCE disclaimer");
+  assert.ok(html.includes("Buy Travel Insurance Canada"), "Missing Buy Travel Insurance Canada branding");
+  assert.ok(html.includes("(249) 444-0202"), "Missing Barrie phone number");
+  assert.ok(/FSRA\s+(Ontario\s+)?#24229985/.test(html), "Missing FSRA license number");
+  assert.equal(/647[- ]?671[- ]?1595|6476711595/.test(html), false, "Legacy 647 phone leak");
   assert.ok(html.includes("https://buytravelinsurance.ca/"), "Missing clean credit link to buytravelinsurance.ca");
   assert.ok(html.includes("https://api.buytravelinsurance.ca/mcp"), "Missing subtle MCP link");
+  assert.ok(fs.existsSync(path.join(ROOT, ".gcloudignore")), "Missing .gcloudignore");
 
   const nginx = fs.readFileSync(path.join(ROOT, "nginx.conf"), "utf8");
   assert.ok(nginx.includes("Content-Security-Policy"), "Missing CSP header in nginx.conf");

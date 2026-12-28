@@ -12,7 +12,8 @@ export const LANG_MODES = [
 export const CARD_COPY = {
   en: {
     badge: "IN CASE OF EMERGENCY • CANADA",
-    subBadge: "VISITING PARENT EMERGENCY PASS",
+    subBadge: "PERSONAL EMERGENCY REFERENCE • NOT PROOF OF INSURANCE",
+    notProofLine: "PERSONAL REFERENCE ONLY — NOT AN OFFICIAL INSURANCE CERTIFICATE OR PROOF OF COVERAGE",
     emergencyBanner: "Life-threatening emergency: Dial 911 immediately",
     showNurse: "Please show this card to hospital staff or paramedics",
     parentLabel: "Visitor Name",
@@ -46,19 +47,6 @@ export const CARD_COPY = {
     callInsurer: "अस्पताल में भर्ती होने से पहले 24/7 बीमा हेल्पलाइन पर कॉल करें",
     addressNote: "कनाडा का पता",
   },
-};
-
-export const SAMPLE_FAMILY = {
-  langMode: "en-pa",
-  parentName: "Gurmeet Kaur Gill",
-  contactName: "Harpreet Gill (Son)",
-  contactPhone: "(249) 555-0148",
-  backupContact: "Simran Gill — (249) 555-0192",
-  canadaAddress: "214 Georgian Dr, Barrie, ON L4M 3X8",
-  nearestHospital: "Royal Victoria Regional Health Centre (Barrie)",
-  insurerId: "rimi",
-  policyNumber: "SV-2026-849201",
-  expiryDate: "2027-12-20",
 };
 
 export const EMPTY_FAMILY = {

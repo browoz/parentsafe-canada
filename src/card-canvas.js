@@ -1,6 +1,6 @@
 import { CARD_COPY } from "./i18n.js";
 
-const FONT_STACK = '"Plus Jakarta Sans", "Noto Sans Gurmukhi", "Noto Sans Devanagari", system-ui, sans-serif';
+const FONT_STACK = '"Hanken Grotesk", "Noto Sans Gurmukhi", "Noto Sans Devanagari", system-ui, sans-serif';
 
 function drawRoundedRect(ctx, x, y, w, h, r) {
   const rad = Math.min(r, w / 2, h / 2);
@@ -96,9 +96,9 @@ export function drawWalletFrontToCanvas(canvas, state, insurer) {
   ctx.fillStyle = "#FFFFFF";
   ctx.font = `800 34px ${FONT_STACK}`;
   ctx.fillText("IN CASE OF EMERGENCY • CANADA", 136, 66);
-  ctx.font = `600 24px ${FONT_STACK}`;
-  ctx.fillStyle = "rgba(255,255,255,0.9)";
-  ctx.fillText("ParentSafe Canada  •  Visiting Parent Medical Pass", 136, 102);
+  ctx.font = `600 22px ${FONT_STACK}`;
+  ctx.fillStyle = "rgba(255,255,255,0.92)";
+  ctx.fillText("Personal Emergency Reference  •  NOT Proof of Insurance", 136, 102);
 
   // White DIAL 911 pill
   drawRoundedRect(ctx, W - 252, 34, 208, 66, 33);
@@ -114,9 +114,9 @@ export function drawWalletFrontToCanvas(canvas, state, insurer) {
   ctx.fillStyle = "#475569";
   ctx.font = `700 23px ${FONT_STACK}`;
   ctx.fillText("VISITING PARENT", 44, 184);
-  ctx.fillStyle = "#0F172A";
-  ctx.font = `800 48px ${FONT_STACK}`;
-  ctx.fillText(state.parentName.trim() || "Visiting Parent Name", 44, 240);
+  ctx.fillStyle = state.parentName.trim() ? "#0F172A" : "#64748B";
+  ctx.font = `800 46px ${FONT_STACK}`;
+  ctx.fillText(state.parentName.trim() || "Enter visiting parent's name", 44, 240);
 
   // Divider hairline
   ctx.fillStyle = "#E2E8F0";
@@ -126,38 +126,49 @@ export function drawWalletFrontToCanvas(canvas, state, insurer) {
   ctx.fillStyle = "#475569";
   ctx.font = `700 22px ${FONT_STACK}`;
   ctx.fillText("CANADIAN FAMILY CONTACT", 44, 310);
-  ctx.fillStyle = "#0F172A";
-  ctx.font = `700 32px ${FONT_STACK}`;
-  const contactStr = [state.contactName.trim() || "Family Contact", state.contactPhone.trim() || "(249) 555-0148"]
-    .filter(Boolean)
-    .join(" • ");
-  const contactLines = wrapLines(ctx, contactStr, 650, 2);
+  const contactRaw = [state.contactName.trim(), state.contactPhone.trim()].filter(Boolean).join(" • ");
+  ctx.fillStyle = contactRaw ? "#0F172A" : "#64748B";
+  ctx.font = `700 31px ${FONT_STACK}`;
+  const contactLines = wrapLines(ctx, contactRaw || "Family contact & phone", 650, 2);
   contactLines.forEach((ln, i) => ctx.fillText(ln, 44, 352 + i * 38));
 
   ctx.fillStyle = "#475569";
   ctx.font = `700 22px ${FONT_STACK}`;
   ctx.fillText("POLICY # & EXPIRY", 730, 310);
-  ctx.fillStyle = "#0F172A";
-  ctx.font = `800 30px ${FONT_STACK}`;
-  ctx.fillText(state.policyNumber.trim() || "See certificate", 730, 352);
+  const policyRaw = state.policyNumber.trim();
+  ctx.fillStyle = policyRaw ? "#0F172A" : "#64748B";
+  ctx.font = `700 ${policyRaw ? 30 : 21}px ${FONT_STACK}`;
+  ctx.fillText(policyRaw || "Copy from insurer email", 730, 352);
   ctx.fillStyle = "#475569";
-  ctx.font = `600 24px ${FONT_STACK}`;
-  ctx.fillText(`Valid until ${formatExpiry(state.expiryDate)}`, 730, 390);
+  ctx.font = `600 23px ${FONT_STACK}`;
+  ctx.fillText(`Valid until ${state.expiryDate ? formatExpiry(state.expiryDate) : "Check email"}`, 730, 390);
 
   // Staying At Address & Nearest Hospital
   ctx.fillStyle = "#475569";
   ctx.font = `700 22px ${FONT_STACK}`;
   ctx.fillText("STAYING AT (CANADA ADDRESS)", 44, 448);
-  ctx.fillStyle = "#0F172A";
-  ctx.font = `700 30px ${FONT_STACK}`;
-  const addrLines = wrapLines(ctx, state.canadaAddress.trim() || "Canadian Street Address, City, ON", W - 88, 2);
-  addrLines.forEach((ln, i) => ctx.fillText(ln, 44, 488 + i * 36));
+  const addrRaw = state.canadaAddress.trim();
+  ctx.fillStyle = addrRaw ? "#0F172A" : "#64748B";
+  ctx.font = `700 28px ${FONT_STACK}`;
+  const addrLines = wrapLines(ctx, addrRaw || "Enter Canadian address", W - 88, 1);
+  addrLines.forEach((ln, i) => ctx.fillText(ln, 44, 486 + i * 34));
 
   if (state.nearestHospital.trim()) {
     ctx.fillStyle = "#475569";
-    ctx.font = `600 25px ${FONT_STACK}`;
-    ctx.fillText(`Nearest Hospital: ${state.nearestHospital.trim()}`, 44, 560);
+    ctx.font = `600 23px ${FONT_STACK}`;
+    ctx.fillText(`Nearest Hospital: ${state.nearestHospital.trim()}`, 44, 532);
   }
+
+  // Amber Anti-Fake-Card Warning Bar
+  ctx.fillStyle = "#FEF3C7";
+  ctx.fillRect(0, H - 202, W, 46);
+  ctx.fillStyle = "#F59E0B";
+  ctx.fillRect(0, H - 202, W, 2);
+  ctx.fillStyle = "#92400E";
+  ctx.font = `700 18px ${FONT_STACK}`;
+  ctx.textAlign = "center";
+  ctx.fillText("PERSONAL REFERENCE ONLY — NOT PROOF OF INSURANCE. VERIFY ACTIVE COVERAGE WITH INSURER.", W / 2, H - 172);
+  ctx.textAlign = "left";
 
   // Bottom Crimson 24/7 Insurer Strip
   ctx.fillStyle = "#FEF2F2";
@@ -213,7 +224,7 @@ export function drawWalletBackToCanvas(canvas, state, insurer) {
   ctx.font = `600 24px ${FONT_STACK}`;
   ctx.fillStyle = "rgba(255,255,255,0.75)";
   ctx.textAlign = "right";
-  ctx.fillText("ParentSafe Canada", W - 44, 70);
+  ctx.fillText("BuyTravelInsurance.ca", W - 44, 70);
   ctx.textAlign = "left";
 
   let y = 152;
@@ -277,11 +288,13 @@ export function drawWalletBackToCanvas(canvas, state, insurer) {
   }
 
   // Footer strip
-  ctx.fillStyle = "#F1F5F9";
+  ctx.fillStyle = "#FEF3C7";
   ctx.fillRect(0, H - 56, W, 56);
-  ctx.fillStyle = "#475569";
-  ctx.font = `600 22px ${FONT_STACK}`;
-  ctx.fillText(`24/7 Hotline: ${insurer.tollFree}  •  Free pass by BuyTravelInsurance.ca`, 44, H - 20);
+  ctx.fillStyle = "#F59E0B";
+  ctx.fillRect(0, H - 56, W, 2);
+  ctx.fillStyle = "#92400E";
+  ctx.font = `700 20px ${FONT_STACK}`;
+  ctx.fillText("NOT PROOF OF INSURANCE  •  Reference card by BuyTravelInsurance.ca  •  (249) 444-0202", 44, H - 20);
 
   return canvas;
 }
@@ -304,18 +317,18 @@ export function drawLockscreenToCanvas(canvas, state, insurer) {
   ctx.fillStyle = topGrad;
   ctx.fillRect(0, 0, W, 810);
 
-  ctx.fillStyle = "rgba(255,255,255,0.48)";
-  ctx.font = `600 28px ${FONT_STACK}`;
+  ctx.fillStyle = "rgba(255,255,255,0.72)";
+  ctx.font = `600 22px ${FONT_STACK}`;
   ctx.textAlign = "center";
-  ctx.fillText("EMERGENCY PASS — CANADA", W / 2, 748);
+  ctx.fillText("PERSONAL EMERGENCY REFERENCE — NOT PROOF OF INSURANCE", W / 2, 748);
   ctx.textAlign = "left";
 
   // Lower alpine paper ground
-  ctx.fillStyle = "#F8F9FA";
+  ctx.fillStyle = "#F4F2ED";
   ctx.fillRect(0, 810, W, H - 810);
 
   // Signal Crimson Emergency Header Bar
-  ctx.fillStyle = "#C8102E";
+  ctx.fillStyle = "#B80D29";
   ctx.fillRect(0, 810, W, 148);
 
   drawRoundedRect(ctx, 56, 844, 80, 80, 18);
@@ -328,9 +341,9 @@ export function drawLockscreenToCanvas(canvas, state, insurer) {
   ctx.fillStyle = "#FFFFFF";
   ctx.font = `800 38px ${FONT_STACK}`;
   ctx.fillText("IN CASE OF EMERGENCY", 158, 882);
-  ctx.font = `600 28px ${FONT_STACK}`;
+  ctx.font = `600 26px ${FONT_STACK}`;
   ctx.fillStyle = "rgba(255,255,255,0.92)";
-  ctx.fillText("Visiting Parent Pass • Canada", 158, 922);
+  ctx.fillText("Personal Emergency Reference • Canada", 158, 922);
 
   drawRoundedRect(ctx, W - 266, 850, 210, 68, 34);
   ctx.fillStyle = "#FFFFFF";
@@ -384,24 +397,24 @@ export function drawLockscreenToCanvas(canvas, state, insurer) {
 
   drawInfoBox(
     CARD_COPY.en.parentLabel,
-    state.parentName.trim() || "Visiting Parent Name",
+    state.parentName.trim() || "Enter visiting parent's name",
     state.nearestHospital.trim() ? `Nearest Hospital: ${state.nearestHospital.trim()}` : "",
     { big: true }
   );
 
-  const contactLine = [state.contactName.trim() || "Family Contact", state.contactPhone.trim() || "(249) 555-0148"]
+  const contactLine = [state.contactName.trim(), state.contactPhone.trim()]
     .filter(Boolean)
     .join("  •  ");
   drawInfoBox(
     CARD_COPY.en.contactLabel,
-    contactLine,
+    contactLine || "Family contact & phone",
     state.backupContact.trim() ? `Backup: ${state.backupContact.trim()}` : "",
     { maxLines: 2 }
   );
 
   drawInfoBox(
     CARD_COPY.en.addressLabel,
-    state.canadaAddress.trim() || "Canadian Street Address, City, Province",
+    state.canadaAddress.trim() || "Enter Canadian address",
     "",
     { maxLines: 2 }
   );
@@ -453,10 +466,10 @@ export function drawLockscreenToCanvas(canvas, state, insurer) {
     }
   }
 
-  ctx.fillStyle = "#64748B";
-  ctx.font = `600 24px ${FONT_STACK}`;
+  ctx.fillStyle = "#92400E";
+  ctx.font = `700 21px ${FONT_STACK}`;
   ctx.textAlign = "center";
-  ctx.fillText("ParentSafe Canada  •  Free family card by BuyTravelInsurance.ca", W / 2, H - 48);
+  ctx.fillText("NOT PROOF OF INSURANCE • Free family card by BuyTravelInsurance.ca • (249) 444-0202", W / 2, H - 46);
   ctx.textAlign = "left";
 
   return canvas;
@@ -491,9 +504,9 @@ export async function renderWalletCardCanvas(state, insurer) {
 
   ctx.fillStyle = "#F8F9FA";
   ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = "#475569";
-  ctx.font = `600 24px ${FONT_STACK}`;
-  ctx.fillText("Cut along dashed border, fold in half along centre line, and keep beside passport (CR80 wallet size).", pad, 36);
+  ctx.fillStyle = "#92400E";
+  ctx.font = `700 22px ${FONT_STACK}`;
+  ctx.fillText("PERSONAL EMERGENCY REFERENCE ONLY (NOT PROOF OF INSURANCE). Cut, fold in half, and keep alongside your official insurer certificate.", pad, 36);
 
   const topY = 64;
   for (const [src, x] of [

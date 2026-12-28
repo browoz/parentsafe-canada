@@ -81,21 +81,21 @@ function createStudioBackdropMesh() {
         p.x *= uAspect;
 
         float dist = length(p);
-        vec3 obsidian = vec3(0.035, 0.047, 0.075);
-        vec3 slate = vec3(0.085, 0.115, 0.175);
-        vec3 crimsonGlow = vec3(0.784, 0.063, 0.180);
+        vec3 deepHarbour = vec3(0.063, 0.125, 0.188);
+        vec3 harbourMid = vec3(0.106, 0.302, 0.431);
+        vec3 brassGlow = vec3(0.604, 0.388, 0.141);
 
-        // Soft studio sweep
-        vec3 col = mix(slate, obsidian, smoothstep(0.08, 1.05, dist));
+        // Refined Linen & Harbour studio sweep
+        vec3 col = mix(harbourMid, deepHarbour, smoothstep(0.08, 1.05, dist));
 
-        // Subtle moving crimson halo behind the 3D pass
+        // Subtle moving warm-brass/harbour halo behind the 3D pass
         vec2 glowCenter = vec2(sin(uTime * 0.32) * 0.09, cos(uTime * 0.24) * 0.06);
         float halo = exp(-length(p - glowCenter) * 3.1);
-        col += crimsonGlow * halo * (0.20 + uPulse * 0.18);
+        col += mix(harbourMid, brassGlow, 0.35) * halo * (0.22 + uPulse * 0.18);
 
-        // Precision Swiss architectural rings
+        // Architectural studio rings
         float rings = smoothstep(0.004, 0.0, abs(fract(dist * 5.2 - uTime * 0.04) - 0.5) - 0.492);
-        col += vec3(0.95, 0.22, 0.30) * rings * (1.0 - smoothstep(0.12, 0.85, dist)) * 0.11;
+        col += vec3(0.75, 0.85, 0.92) * rings * (1.0 - smoothstep(0.12, 0.85, dist)) * 0.11;
 
         // TPDF dithering against 8-bit dark gradient banding
         float dither = (hash12(gl_FragCoord.xy) - hash12(gl_FragCoord.xy + 19.37)) / 255.0;
@@ -124,7 +124,7 @@ export function createParentSafe3DStage(container) {
   container.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x090c13);
+  scene.background = new THREE.Color(0x102030);
 
   // Studio IBL via PMREM + RoomEnvironment (zero external HDR network fetches)
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -148,7 +148,7 @@ export function createParentSafe3DStage(container) {
   keyLight.position.set(4.4, 3.6, 3.8);
   scene.add(keyLight);
 
-  const crimsonRim = new THREE.DirectionalLight(0xe11d48, 2.4);
+  const crimsonRim = new THREE.DirectionalLight(0x38bdf8, 1.55);
   crimsonRim.position.set(-4.0, -1.5, -2.8);
   scene.add(crimsonRim);
 
@@ -211,7 +211,7 @@ export function createParentSafe3DStage(container) {
   bodyGeom.translate(0, 0, -cardDepth / 2);
 
   const titaniumEdgeMat = new THREE.MeshPhysicalMaterial({
-    color: 0x2a141b,
+    color: 0x1b3448,
     metalness: 0.88,
     roughness: 0.24,
     clearcoat: 0.75,

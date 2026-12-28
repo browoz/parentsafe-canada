@@ -1,6 +1,6 @@
 import gsap from "gsap";
 import { CANADIAN_INSURERS, getInsurerById } from "./carriers.js";
-import { CARD_COPY, EMPTY_FAMILY, LANG_MODES, SAMPLE_FAMILY } from "./i18n.js";
+import { CARD_COPY, EMPTY_FAMILY, LANG_MODES } from "./i18n.js";
 import {
   formatExpiry,
   renderLockscreenCanvas,
@@ -9,7 +9,8 @@ import {
 } from "./card-canvas.js";
 import { createParentSafe3DStage } from "./scene-3d.js";
 
-const state = { ...SAMPLE_FAMILY };
+const state = { ...EMPTY_FAMILY };
+let ackNotProof = false;
 
 const el = {
   stageBox: document.getElementById("webgl-stage-box"),
@@ -32,7 +33,8 @@ const el = {
   btnFlip: document.getElementById("btn-flip"),
   btnResetView: document.getElementById("btn-reset-view"),
   printSheet: document.getElementById("print-sheet"),
-  btnSample: document.getElementById("btn-sample"),
+  ackNotProof: document.getElementById("f-ack-not-proof"),
+  exportGateHint: document.getElementById("export-gate-hint"),
   btnClear: document.getElementById("btn-clear"),
   btnDlLockscreen: document.getElementById("btn-dl-lockscreen"),
   btnDlWallet: document.getElementById("btn-dl-wallet"),
@@ -90,19 +92,43 @@ function syncInputsFromState() {
   renderLangButtons();
 }
 
+function isExportReady() {
+  const hasName = state.parentName.trim().length >= 2;
+  const hasPhone = state.contactPhone.replace(/\D/g, "").length >= 7;
+  return hasName && hasPhone && ackNotProof;
+}
+
+function syncExportButtons() {
+  const ready = isExportReady();
+  el.btnDlLockscreen.disabled = !ready;
+  el.btnDlWallet.disabled = !ready;
+  el.btnPrint.disabled = !ready;
+  if (el.exportGateHint) {
+    if (ready) {
+      el.exportGateHint.textContent = "Ready to download or print your personal emergency reminder card.";
+      el.exportGateHint.classList.add("is-ready");
+    } else {
+      el.exportGateHint.textContent =
+        "Enter parent name, Canadian family phone, and check the box above to enable download and print.";
+      el.exportGateHint.classList.remove("is-ready");
+    }
+  }
+}
+
 function renderPrintSheet(insurer) {
-  const parentDisplay = state.parentName.trim() || "Visiting Parent Name";
-  const contactDisplay = [state.contactName.trim() || "Family Contact", state.contactPhone.trim() || "(249) 555-0148"]
+  const parentDisplay = state.parentName.trim() || "Enter visiting parent's name";
+  const contactDisplay = [state.contactName.trim(), state.contactPhone.trim()]
     .filter(Boolean)
-    .join(" • ");
-  const addrDisplay = state.canadaAddress.trim() || "Canadian Street Address, City, ON";
-  const policyDisplay = state.policyNumber.trim() || "See certificate";
-  const expDisplay = formatExpiry(state.expiryDate);
+    .join(" • ") || "Family contact & phone";
+  const addrDisplay = state.canadaAddress.trim() || "Enter Canadian address";
+  const policyDisplay = state.policyNumber.trim() || "Copy from insurer email";
+  const expDisplay = state.expiryDate ? formatExpiry(state.expiryDate) : "Check email";
 
   el.printSheet.innerHTML = `
-    <p class="print-instructions"><strong>ParentSafe Canada — Printable CR80 Wallet Card:</strong> Cut along the outer dashed border, fold in half along the centre line, and tuck beside your parent's passport.</p>
+    <p class="print-instructions"><strong>PERSONAL EMERGENCY REFERENCE ONLY — NOT PROOF OF INSURANCE.</strong> Cut along the outer dashed border, fold in half along the centre line, and keep alongside your official insurer certificate.</p>
     <div class="print-fold-wrap">
       <div class="print-card-half">
+        <div class="print-not-proof">PERSONAL REFERENCE ONLY — NOT PROOF OF INSURANCE</div>
         <div class="print-head-crimson"><span>IN CASE OF EMERGENCY • CANADA</span><span>DIAL 911</span></div>
         <div class="print-body">
           <div class="print-strong">${esc(parentDisplay)}</div>
@@ -115,12 +141,13 @@ function renderPrintSheet(insurer) {
         <div class="print-hotline">24/7 ${esc(insurer.name)}: ${esc(insurer.tollFree)}</div>
       </div>
       <div class="print-card-half">
+        <div class="print-not-proof">PERSONAL REFERENCE ONLY — NOT PROOF OF INSURANCE</div>
         <div class="print-head-ink">EMERGENCY STEPS • PARENT GUIDE</div>
         <div class="print-body">
           ${state.langMode === "en-pa" || state.langMode === "all" ? `<div><strong>${esc(CARD_COPY.pa.showNurse)}</strong><br/>${esc(CARD_COPY.pa.dial911)}</div>` : ""}
           ${state.langMode === "en-hi" || state.langMode === "all" ? `<div><strong>${esc(CARD_COPY.hi.showNurse)}</strong><br/>${esc(CARD_COPY.hi.dial911)}</div>` : ""}
           <div>${CARD_COPY.en.steps.map((s) => esc(s)).join("<br/>")}</div>
-          <div><strong>Collect:</strong> ${esc(insurer.collect || insurer.tollFree)} • buytravelinsurance.ca</div>
+          <div><strong>Collect:</strong> ${esc(insurer.collect || insurer.tollFree)} • BuyTravelInsurance.ca • (249) 444-0202</div>
         </div>
       </div>
     </div>`;
@@ -133,10 +160,11 @@ function renderAll(pulse = false) {
   el.calloutRule.textContent = insurer.callRule;
   el.noCoverageNote.hidden = insurer.id !== "none";
 
+  syncExportButtons();
   renderPrintSheet(insurer);
 
   const pageUrl = window.location.origin + window.location.pathname;
-  const shareText = `Make a free 3D bilingual (English, Punjabi, Hindi) emergency lockscreen and wallet card for parents visiting Canada: ${pageUrl}`;
+  const shareText = `Make a free bilingual (English, Punjabi, Hindi) emergency lockscreen and wallet reminder card for parents visiting Canada — free tool by BuyTravelInsurance.ca: ${pageUrl}`;
   el.btnShareWa.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 
   stage3d.updateTextures(state, insurer, pulse);
@@ -184,21 +212,24 @@ function bindEvents() {
     stage3d.resetRotation();
   });
 
-  el.btnSample.addEventListener("click", () => {
-    Object.assign(state, SAMPLE_FAMILY);
-    syncInputsFromState();
-    renderAll(true);
-    showToast("Sample Barrie family loaded.");
-  });
+  if (el.ackNotProof) {
+    el.ackNotProof.addEventListener("change", () => {
+      ackNotProof = Boolean(el.ackNotProof.checked);
+      syncExportButtons();
+    });
+  }
 
   el.btnClear.addEventListener("click", () => {
     Object.assign(state, EMPTY_FAMILY);
+    ackNotProof = false;
+    if (el.ackNotProof) el.ackNotProof.checked = false;
     syncInputsFromState();
     renderAll(true);
     showToast("Form cleared.");
   });
 
   el.btnDlLockscreen.addEventListener("click", async () => {
+    if (!isExportReady()) return;
     showToast("Rendering retina lockscreen PNG...");
     const insurer = getInsurerById(state.insurerId);
     const canvas = await renderLockscreenCanvas(state, insurer);
@@ -207,6 +238,7 @@ function bindEvents() {
   });
 
   el.btnDlWallet.addEventListener("click", async () => {
+    if (!isExportReady()) return;
     showToast("Rendering printable wallet card PNG...");
     const insurer = getInsurerById(state.insurerId);
     const canvas = await renderWalletCardCanvas(state, insurer);
@@ -215,6 +247,7 @@ function bindEvents() {
   });
 
   el.btnPrint.addEventListener("click", () => {
+    if (!isExportReady()) return;
     showToast("Opening print dialog for CR80 wallet card...");
     window.print();
   });
