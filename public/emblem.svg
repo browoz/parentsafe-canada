@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Buy Travel Insurance Canada Emblem">
+  <!-- Sovereign Protective Shield (Deep Canadian Navy) -->
+  <path fill="#0A1F38" d="M256 32 L452 88 V248 C452 368 368 436 256 480 C144 436 60 368 60 248 V88 Z"/>
+  <!-- Primary Ascending Flight Wings / Protective Canopy (Kuwayama #323 & #1220) -->
+  <path fill="#FFFFFF" d="M256 100 L404 248 V304 L256 188 L108 304 V248 Z"/>
+  <!-- Secondary Parallel Horizon Wing Rib (Kuwayama #490 & #767 — Alpine Azure) -->
+  <path fill="#3B9AE1" d="M256 224 L372 340 L338 374 L256 292 L174 374 L140 340 Z"/>
+  <!-- Sovereign Canadian Beacon / North Keystone Core (Maple Crimson) -->
+  <path fill="#D92D20" d="M256 334 L306 384 L256 434 L206 384 Z"/>
+</svg>

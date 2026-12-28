@@ -13,6 +13,64 @@ function drawRoundedRect(ctx, x, y, w, h, r) {
   ctx.closePath();
 }
 
+/**
+ * Draws the official Buy Travel Insurance Canada shield emblem vector (no external fetch / CORS risk).
+ */
+function drawShieldEmblem(ctx, x, y, size) {
+  const s = size / 512;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(s, s);
+
+  // Protective Shield (Deep Canadian Navy)
+  ctx.beginPath();
+  ctx.moveTo(256, 32);
+  ctx.lineTo(452, 88);
+  ctx.lineTo(452, 248);
+  ctx.bezierCurveTo(452, 368, 368, 436, 256, 480);
+  ctx.bezierCurveTo(144, 436, 60, 368, 60, 248);
+  ctx.lineTo(60, 88);
+  ctx.closePath();
+  ctx.fillStyle = "#0A1F38";
+  ctx.fill();
+
+  // Ascending White Wings
+  ctx.beginPath();
+  ctx.moveTo(256, 100);
+  ctx.lineTo(404, 248);
+  ctx.lineTo(404, 304);
+  ctx.lineTo(256, 188);
+  ctx.lineTo(108, 304);
+  ctx.lineTo(108, 248);
+  ctx.closePath();
+  ctx.fillStyle = "#FFFFFF";
+  ctx.fill();
+
+  // Alpine Azure Rib
+  ctx.beginPath();
+  ctx.moveTo(256, 224);
+  ctx.lineTo(372, 340);
+  ctx.lineTo(338, 374);
+  ctx.lineTo(256, 292);
+  ctx.lineTo(174, 374);
+  ctx.lineTo(140, 340);
+  ctx.closePath();
+  ctx.fillStyle = "#3B9AE1";
+  ctx.fill();
+
+  // Maple Crimson Keystone
+  ctx.beginPath();
+  ctx.moveTo(256, 334);
+  ctx.lineTo(306, 384);
+  ctx.lineTo(256, 434);
+  ctx.lineTo(206, 384);
+  ctx.closePath();
+  ctx.fillStyle = "#D92D20";
+  ctx.fill();
+
+  ctx.restore();
+}
+
 function wrapLines(ctx, text, maxWidth, maxLines = 3) {
   const clean = String(text || "").trim();
   if (!clean) return [];
@@ -85,13 +143,11 @@ export function drawWalletFrontToCanvas(canvas, state, insurer) {
   ctx.fillStyle = headGrad;
   ctx.fillRect(0, 0, W, 134);
 
-  // White cross emblem badge
+  // Official Buy Travel Insurance Canada shield emblem badge
   drawRoundedRect(ctx, 44, 31, 72, 72, 16);
-  ctx.fillStyle = "rgba(255,255,255,0.18)";
-  ctx.fill();
   ctx.fillStyle = "#FFFFFF";
-  ctx.fillRect(72, 46, 16, 42);
-  ctx.fillRect(59, 59, 42, 16);
+  ctx.fill();
+  drawShieldEmblem(ctx, 51, 38, 58);
 
   ctx.fillStyle = "#FFFFFF";
   ctx.font = `800 34px ${FONT_STACK}`;
@@ -114,9 +170,9 @@ export function drawWalletFrontToCanvas(canvas, state, insurer) {
   ctx.fillStyle = "#475569";
   ctx.font = `700 23px ${FONT_STACK}`;
   ctx.fillText("VISITING PARENT", 44, 184);
-  ctx.fillStyle = state.parentName.trim() ? "#0F172A" : "#64748B";
+  ctx.fillStyle = state.parentName.trim() ? "#0F172A" : "#94A3B8";
   ctx.font = `800 46px ${FONT_STACK}`;
-  ctx.fillText(state.parentName.trim() || "Enter visiting parent's name", 44, 240);
+  ctx.fillText(state.parentName.trim() || "—", 44, 240);
 
   // Divider hairline
   ctx.fillStyle = "#E2E8F0";
@@ -127,30 +183,30 @@ export function drawWalletFrontToCanvas(canvas, state, insurer) {
   ctx.font = `700 22px ${FONT_STACK}`;
   ctx.fillText("CANADIAN FAMILY CONTACT", 44, 310);
   const contactRaw = [state.contactName.trim(), state.contactPhone.trim()].filter(Boolean).join(" • ");
-  ctx.fillStyle = contactRaw ? "#0F172A" : "#64748B";
+  ctx.fillStyle = contactRaw ? "#0F172A" : "#94A3B8";
   ctx.font = `700 31px ${FONT_STACK}`;
-  const contactLines = wrapLines(ctx, contactRaw || "Family contact & phone", 650, 2);
+  const contactLines = wrapLines(ctx, contactRaw || "—", 650, 2);
   contactLines.forEach((ln, i) => ctx.fillText(ln, 44, 352 + i * 38));
 
   ctx.fillStyle = "#475569";
   ctx.font = `700 22px ${FONT_STACK}`;
   ctx.fillText("POLICY # & EXPIRY", 730, 310);
   const policyRaw = state.policyNumber.trim();
-  ctx.fillStyle = policyRaw ? "#0F172A" : "#64748B";
-  ctx.font = `700 ${policyRaw ? 30 : 21}px ${FONT_STACK}`;
-  ctx.fillText(policyRaw || "Copy from insurer email", 730, 352);
+  ctx.fillStyle = policyRaw ? "#0F172A" : "#94A3B8";
+  ctx.font = `700 30px ${FONT_STACK}`;
+  ctx.fillText(policyRaw || "—", 730, 352);
   ctx.fillStyle = "#475569";
   ctx.font = `600 23px ${FONT_STACK}`;
-  ctx.fillText(`Valid until ${state.expiryDate ? formatExpiry(state.expiryDate) : "Check email"}`, 730, 390);
+  ctx.fillText(state.expiryDate ? `Valid until ${formatExpiry(state.expiryDate)}` : "Valid until —", 730, 390);
 
   // Staying At Address & Nearest Hospital
   ctx.fillStyle = "#475569";
   ctx.font = `700 22px ${FONT_STACK}`;
   ctx.fillText("STAYING AT (CANADA ADDRESS)", 44, 448);
   const addrRaw = state.canadaAddress.trim();
-  ctx.fillStyle = addrRaw ? "#0F172A" : "#64748B";
+  ctx.fillStyle = addrRaw ? "#0F172A" : "#94A3B8";
   ctx.font = `700 28px ${FONT_STACK}`;
-  const addrLines = wrapLines(ctx, addrRaw || "Enter Canadian address", W - 88, 1);
+  const addrLines = wrapLines(ctx, addrRaw || "—", W - 88, 1);
   addrLines.forEach((ln, i) => ctx.fillText(ln, 44, 486 + i * 34));
 
   if (state.nearestHospital.trim()) {
@@ -332,11 +388,9 @@ export function drawLockscreenToCanvas(canvas, state, insurer) {
   ctx.fillRect(0, 810, W, 148);
 
   drawRoundedRect(ctx, 56, 844, 80, 80, 18);
-  ctx.fillStyle = "rgba(255,255,255,0.18)";
-  ctx.fill();
   ctx.fillStyle = "#FFFFFF";
-  ctx.fillRect(88, 860, 16, 48);
-  ctx.fillRect(72, 876, 48, 16);
+  ctx.fill();
+  drawShieldEmblem(ctx, 64, 852, 64);
 
   ctx.fillStyle = "#FFFFFF";
   ctx.font = `800 38px ${FONT_STACK}`;
@@ -397,7 +451,7 @@ export function drawLockscreenToCanvas(canvas, state, insurer) {
 
   drawInfoBox(
     CARD_COPY.en.parentLabel,
-    state.parentName.trim() || "Enter visiting parent's name",
+    state.parentName.trim() || "—",
     state.nearestHospital.trim() ? `Nearest Hospital: ${state.nearestHospital.trim()}` : "",
     { big: true }
   );
@@ -407,14 +461,14 @@ export function drawLockscreenToCanvas(canvas, state, insurer) {
     .join("  •  ");
   drawInfoBox(
     CARD_COPY.en.contactLabel,
-    contactLine || "Family contact & phone",
+    contactLine || "—",
     state.backupContact.trim() ? `Backup: ${state.backupContact.trim()}` : "",
     { maxLines: 2 }
   );
 
   drawInfoBox(
     CARD_COPY.en.addressLabel,
-    state.canadaAddress.trim() || "Enter Canadian address",
+    state.canadaAddress.trim() || "—",
     "",
     { maxLines: 2 }
   );

@@ -116,13 +116,13 @@ function syncExportButtons() {
 }
 
 function renderPrintSheet(insurer) {
-  const parentDisplay = state.parentName.trim() || "Enter visiting parent's name";
+  const parentDisplay = state.parentName.trim() || "—";
   const contactDisplay = [state.contactName.trim(), state.contactPhone.trim()]
     .filter(Boolean)
-    .join(" • ") || "Family contact & phone";
-  const addrDisplay = state.canadaAddress.trim() || "Enter Canadian address";
-  const policyDisplay = state.policyNumber.trim() || "Copy from insurer email";
-  const expDisplay = state.expiryDate ? formatExpiry(state.expiryDate) : "Check email";
+    .join(" • ") || "—";
+  const addrDisplay = state.canadaAddress.trim() || "—";
+  const policyDisplay = state.policyNumber.trim() || "—";
+  const expDisplay = state.expiryDate ? formatExpiry(state.expiryDate) : "—";
 
   el.printSheet.innerHTML = `
     <p class="print-instructions"><strong>PERSONAL EMERGENCY REFERENCE ONLY — NOT PROOF OF INSURANCE.</strong> Cut along the outer dashed border, fold in half along the centre line, and keep alongside your official insurer certificate.</p>

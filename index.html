@@ -57,22 +57,16 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="https://buytravelinsurance.ca/?utm_source=parentsafe&amp;utm_medium=header" target="_blank" rel="noopener">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path d="M9.5 3h5v6.5H21v5h-6.5V21h-5v-6.5H3v-5h6.5V3z" fill="#FFFFFF"/>
-          </svg>
-        </span>
+      <a class="brand" href="https://buytravelinsurance.ca/?utm_source=emergency-card&amp;utm_medium=header" target="_blank" rel="noopener">
+        <img class="brand-logo" src="/emblem.svg" alt="Buy Travel Insurance Canada" width="34" height="34" />
         <span>
           <span class="brand-title">Buy Travel Insurance Canada</span>
-          <span class="brand-sub">ParentSafe Emergency Card Studio &bull; FSRA #24229985</span>
+          <span class="brand-sub">Emergency Card Studio &bull; FSRA #24229985</span>
         </span>
       </a>
       <div class="topbar-right">
-        <span class="privacy-pill"><span class="privacy-dot" aria-hidden="true"></span>100% Browser-Private</span>
-        <a class="btn btn-harbour btn-sm" href="https://buytravelinsurance.ca/?utm_source=parentsafe&amp;utm_medium=header-cta" target="_blank" rel="noopener">Compare 16 Insurers &rarr;</a>
+        <a class="btn btn-harbour btn-sm" href="https://buytravelinsurance.ca/?utm_source=emergency-card&amp;utm_medium=header" target="_blank" rel="noopener">Compare Plans &rarr;</a>
         <a class="btn btn-ghost btn-sm" href="https://wa.me/12494440202?text=Hi%2C%20I%20need%20help%20with%20Super%20Visa%20or%20Visitors%20to%20Canada%20insurance." target="_blank" rel="noopener">WhatsApp (249) 444-0202</a>
-        <button type="button" id="btn-clear" class="btn btn-ghost btn-sm">Clear</button>
       </div>
     </div>
   </header>
@@ -81,9 +75,8 @@
     <section class="stage-column" aria-label="Interactive 3D emergency card studio">
       <div class="stage-hero-copy">
         <div>
-          <p class="eyebrow-tag">Free Family Utility &bull; Personal Reference Only (Not Proof of Insurance)</p>
-          <h1>Bilingual emergency card for <span class="accent-text">parents visiting Canada</span></h1>
-          <p>Open your insurer confirmation email (RIMI, Allianz, Manulife, GMS, TuGo, or any Canadian carrier), type your real details below, and export a phone lockscreen or wallet reminder card in English, ਪੰਜਾਬੀ, and हिन्दी.</p>
+          <h1>Emergency card for <span class="accent-text">parents visiting Canada</span></h1>
+          <p>Create a bilingual English, Punjabi, or Hindi phone lockscreen and wallet reminder card from your insurer confirmation email.</p>
         </div>
       </div>
 
@@ -128,23 +121,24 @@
       <div class="form-card gs-reveal">
         <div class="form-card-head">
           <h2><span class="step-num">1</span>Visitor &amp; Canadian Family Contact</h2>
+          <button type="button" id="btn-clear" class="btn-link-clear">Clear all</button>
         </div>
         <div class="field-grid">
           <div class="field field-full">
             <label for="f-parent">Visiting parent's full name <span class="req-mark">*</span></label>
-            <input id="f-parent" type="text" maxlength="64" placeholder="Parent's full name" autocomplete="off" />
+            <input id="f-parent" type="text" maxlength="64" placeholder="Full name" autocomplete="off" />
           </div>
           <div class="field">
             <label for="f-contact-name">Primary contact in Canada</label>
-            <input id="f-contact-name" type="text" maxlength="54" placeholder="Your name &amp; relationship (e.g., Son / Daughter)" autocomplete="off" />
+            <input id="f-contact-name" type="text" maxlength="54" placeholder="Contact name" autocomplete="off" />
           </div>
           <div class="field">
             <label for="f-contact-phone">Canadian phone number <span class="req-mark">*</span></label>
-            <input id="f-contact-phone" type="tel" maxlength="28" class="tabular" placeholder="Your Canadian phone number" autocomplete="off" />
+            <input id="f-contact-phone" type="tel" maxlength="28" class="tabular" placeholder="Phone number" autocomplete="off" />
           </div>
           <div class="field field-full">
             <label for="f-backup">Backup family contact (optional)</label>
-            <input id="f-backup" type="text" maxlength="64" placeholder="Optional backup family name &amp; phone" autocomplete="off" />
+            <input id="f-backup" type="text" maxlength="64" placeholder="Backup name &amp; phone" autocomplete="off" />
           </div>
         </div>
       </div>
@@ -156,11 +150,11 @@
         <div class="field-grid">
           <div class="field field-full">
             <label for="f-address">Staying at (Canadian street address &amp; city)</label>
-            <input id="f-address" type="text" maxlength="84" placeholder="Canadian street address, city, province" autocomplete="off" />
+            <input id="f-address" type="text" maxlength="84" placeholder="Street address, city, province" autocomplete="off" />
           </div>
           <div class="field field-full">
             <label for="f-hospital">Nearest hospital emergency room (optional)</label>
-            <input id="f-hospital" type="text" maxlength="76" placeholder="Optional nearest hospital ER name" autocomplete="off" />
+            <input id="f-hospital" type="text" maxlength="76" placeholder="Nearest hospital" autocomplete="off" />
           </div>
         </div>
       </div>
@@ -177,7 +171,7 @@
           </div>
           <div class="field">
             <label for="f-policy">Policy / certificate number</label>
-            <input id="f-policy" type="text" maxlength="40" class="tabular" placeholder="Optional — copy from insurer email" autocomplete="off" />
+            <input id="f-policy" type="text" maxlength="40" class="tabular" placeholder="Policy number" autocomplete="off" />
           </div>
           <div class="field">
             <label for="f-expiry">Coverage valid until</label>
