@@ -1,6 +1,6 @@
 /**
- * Verified 24/7 Emergency Medical Assistance hotlines for Canadian Visitors to Canada
- * and Super Visa insurers (sourced from official 2026 Canadian policy wordings).
+ * Verified 24/7 Emergency Medical Assistance hotlines, claims emails, and portals
+ * for Canadian Visitors to Canada and Super Visa insurers (from official 2026 policy wordings).
  */
 export const CANADIAN_INSURERS = [
   {
@@ -9,6 +9,8 @@ export const CANADIAN_INSURERS = [
     assistanceName: "MSH Assistance (24/7)",
     tollFree: "+1-855-471-4321",
     collect: "+1-437-567-9642",
+    claimsEmail: "rimiassistance@mshassistance.com",
+    claimsPortal: "https://www.secure-travel.ca",
     callRule: "Call before treatment or within 24h of hospital admission (80% / $25K cap if unnotified).",
   },
   {
@@ -17,6 +19,8 @@ export const CANADIAN_INSURERS = [
     assistanceName: "Allianz 24/7 Emergency Care",
     tollFree: "1-800-995-1662",
     collect: "+1-519-742-9013",
+    claimsEmail: "",
+    claimsPortal: "https://www.allianzassistanceclaims.ca",
     callRule: "Call 24/7 before hospital admission or surgery for direct billing coordination.",
   },
   {
@@ -25,6 +29,8 @@ export const CANADIAN_INSURERS = [
     assistanceName: "GMS Travel Assistance (Robin Assist)",
     tollFree: "1-800-459-6604",
     collect: "+1-905-762-5196",
+    claimsEmail: "info@gms.ca",
+    claimsPortal: "https://www.gms.ca",
     callRule: "Call 24/7 as soon as possible before emergency hospital admission.",
   },
   {
@@ -33,6 +39,8 @@ export const CANADIAN_INSURERS = [
     assistanceName: "Active Care Management (ACM)",
     tollFree: "1-877-882-2957",
     collect: "+1-519-251-7856",
+    claimsEmail: "",
+    claimsPortal: "https://manulife.acmtravel.ca",
     callRule: "Call within 24h of hospitalization or face a 20% co-insurance reduction.",
   },
   {
@@ -41,6 +49,8 @@ export const CANADIAN_INSURERS = [
     assistanceName: "Active Care Management (ACM)",
     tollFree: "1-877-882-2957",
     collect: "+1-519-251-7856",
+    claimsEmail: "",
+    claimsPortal: "https://manulife.acmtravel.ca",
     callRule: "Call prior to treatment or hospitalization (20% reduction if unnotified).",
   },
   {
@@ -49,6 +59,8 @@ export const CANADIAN_INSURERS = [
     assistanceName: "Intrepid 24/7 / MSH Assistance",
     tollFree: "+1-800-203-8508",
     collect: "+1-416-646-3107",
+    claimsEmail: "intrepid@intrepid247.com",
+    claimsPortal: "https://www.americas.msh-intl.com",
     callRule: "Call 24/7 before hospital admission or diagnostic scans for direct-pay setup.",
   },
   {
@@ -57,6 +69,8 @@ export const CANADIAN_INSURERS = [
     assistanceName: "TuGo 24/7 Emergency Assistance",
     tollFree: "+1-800-533-8718",
     collect: "+1-604-278-4108",
+    claimsEmail: "",
+    claimsPortal: "https://www.tugo.com",
     callRule: "Call within 48h of hospital admission; use Maple telemedicine for minor urgent care.",
   },
   {
@@ -65,6 +79,8 @@ export const CANADIAN_INSURERS = [
     assistanceName: "Travelance 24/7 Assistance",
     tollFree: "1-855-883-6479",
     collect: "1-855-883-6479",
+    claimsEmail: "assistance@oldrepublicgroup.com",
+    claimsPortal: "https://www.travelance.ca",
     callRule: "Call before treatment to avoid a 20%–30% co-insurance reduction.",
   },
   {
@@ -73,6 +89,8 @@ export const CANADIAN_INSURERS = [
     assistanceName: "Ontime Care Worldwide (OTCWW)",
     tollFree: "1-866-209-5804",
     collect: "+1-905-707-9555",
+    claimsEmail: "info@jfgroup.ca",
+    claimsPortal: "https://www.jfgroup.ca",
     callRule: "Call Ontime Care before treatment (unnotified claims can cap at 70%).",
   },
   {
@@ -81,6 +99,8 @@ export const CANADIAN_INSURERS = [
     assistanceName: "Global Excel Management 24/7",
     tollFree: "1-855-337-3532",
     collect: "+1-819-742-1096",
+    claimsEmail: "notify@desttravel.com",
+    claimsPortal: "https://www.desttravel.com",
     callRule: "Call within 24h of hospital admission (20% reduction if unnotified).",
   },
   {
@@ -89,6 +109,8 @@ export const CANADIAN_INSURERS = [
     assistanceName: "Trident Global Assistance",
     tollFree: "1-833-370-8777",
     collect: "+1-416-814-7615",
+    claimsEmail: "claims@tridentassistance.com",
+    claimsPortal: "",
     callRule: "Call within 48h of any hospital, clinic, or doctor visit.",
   },
   {
@@ -97,6 +119,8 @@ export const CANADIAN_INSURERS = [
     assistanceName: "MSH Assistance (24/7)",
     tollFree: "+1-800-203-8508",
     collect: "+1-416-646-3107",
+    claimsEmail: "mshassistance@mshassistance.com",
+    claimsPortal: "https://2visitcanada.com",
     callRule: "Call within 24h of hospital admission and before surgery, MRI, or CT scans.",
   },
   {
@@ -105,6 +129,8 @@ export const CANADIAN_INSURERS = [
     assistanceName: "MSH Assistance (24/7)",
     tollFree: "+1-800-203-8508",
     collect: "+1-416-646-3107",
+    claimsEmail: "mshassistance@mshassistance.com",
+    claimsPortal: "https://www.theinsurecanada.ca",
     callRule: "Call within 24h of hospital admission and before surgery, MRI, or CT scans.",
   },
   {
@@ -113,6 +139,8 @@ export const CANADIAN_INSURERS = [
     assistanceName: "Travcare 24/7 Assistance",
     tollFree: "+1-800-203-8508",
     collect: "+1-416-646-3107",
+    claimsEmail: "",
+    claimsPortal: "https://travcare.ca",
     callRule: "Call before hospital admission or invasive diagnostic procedures.",
   },
   {
@@ -121,14 +149,18 @@ export const CANADIAN_INSURERS = [
     assistanceName: "Travel Shield 24/7 Assistance",
     tollFree: "1-855-200-8472",
     collect: "1-855-200-8472",
+    claimsEmail: "",
+    claimsPortal: "https://travelshield.ca",
     callRule: "Call 24/7 before hospital admission or major diagnostic scans.",
   },
   {
     id: "none",
     name: "Not bought yet / Other Canadian insurer",
     assistanceName: "Verify 24/7 number on your policy certificate",
-    tollFree: "Write insurer hotline before travel",
+    tollFree: "Check your insurer certificate",
     collect: "",
+    claimsEmail: "",
+    claimsPortal: "",
     callRule: "Always carry your insurer 24/7 claim line beside your passport in Canada.",
   },
 ];

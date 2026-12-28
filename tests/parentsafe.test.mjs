@@ -14,8 +14,10 @@ test("All 15 Canadian insurers have verified 24/7 toll-free phones and call rule
     assert.ok(carrier.name.length > 2, `Missing carrier name for ${carrier.id}`);
     assert.ok(/\d{3}-\d{3}-\d{4}/.test(carrier.tollFree), `Invalid toll-free format for ${carrier.id}: ${carrier.tollFree}`);
     assert.ok(carrier.callRule.length > 15, `Missing callRule for ${carrier.id}`);
+    assert.ok(carrier.claimsEmail || carrier.claimsPortal, `Missing claimsEmail or claimsPortal for ${carrier.id}`);
   }
   assert.equal(getInsurerById("rimi").tollFree, "+1-855-471-4321");
+  assert.equal(getInsurerById("rimi").claimsEmail, "rimiassistance@mshassistance.com");
   assert.equal(getInsurerById("allianz").tollFree, "1-800-995-1662");
   assert.equal(getInsurerById("unknown").id, "rimi");
 });
@@ -34,7 +36,8 @@ test("Three.js r183+, GSAP, and GLSL shader studio follows installed skill rules
 });
 
 test("Trilingual emergency copy (English, Punjabi, Hindi) is complete and clean", () => {
-  assert.equal(LANG_MODES.length, 4);
+  assert.equal(LANG_MODES.length, 3);
+  assert.equal(EMPTY_FAMILY.langMode, "en");
   assert.ok(CARD_COPY.en.steps.length === 3);
   assert.ok(/[\u0A00-\u0A7F]/.test(CARD_COPY.pa.showNurse), "Missing Gurmukhi Punjabi script");
   assert.ok(/[\u0900-\u097F]/.test(CARD_COPY.hi.showNurse), "Missing Devanagari Hindi script");
@@ -75,6 +78,7 @@ test("Zero PHI fields, zero personal/secret leaks, zero Cloudflare config, and h
   assert.ok(/not proof of insurance|not official proof of insurance/i.test(html), "Missing NOT PROOF OF INSURANCE disclaimer");
   assert.ok(html.includes("Buy Travel Insurance Canada"), "Missing Buy Travel Insurance Canada branding");
   assert.ok(html.includes("(249) 444-0202"), "Missing Barrie phone number");
+  assert.ok(html.includes("support@buytravelinsurance.ca"), "Missing advisor email");
   assert.ok(/FSRA\s+(Ontario\s+)?#24229985/.test(html), "Missing FSRA license number");
   assert.equal(/647[- ]?671[- ]?1595|6476711595/.test(html), false, "Legacy 647 phone leak");
   assert.ok(html.includes("https://buytravelinsurance.ca/"), "Missing clean credit link to buytravelinsurance.ca");

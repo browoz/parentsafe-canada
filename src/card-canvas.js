@@ -199,7 +199,7 @@ export function drawWalletFrontToCanvas(canvas, state, insurer) {
   ctx.font = `600 23px ${FONT_STACK}`;
   ctx.fillText(state.expiryDate ? `Valid until ${formatExpiry(state.expiryDate)}` : "Valid until —", 730, 390);
 
-  // Staying At Address & Nearest Hospital
+  // Staying At Address
   ctx.fillStyle = "#475569";
   ctx.font = `700 22px ${FONT_STACK}`;
   ctx.fillText("STAYING AT (CANADA ADDRESS)", 44, 448);
@@ -209,10 +209,13 @@ export function drawWalletFrontToCanvas(canvas, state, insurer) {
   const addrLines = wrapLines(ctx, addrRaw || "—", W - 88, 1);
   addrLines.forEach((ln, i) => ctx.fillText(ln, 44, 486 + i * 34));
 
-  if (state.nearestHospital.trim()) {
+  // Claims Email / Portal subtle line
+  const portalHost = insurer.claimsPortal ? insurer.claimsPortal.replace(/^https?:\/\//, "").replace(/\/$/, "") : "";
+  const claimsContact = insurer.claimsEmail || portalHost;
+  if (claimsContact) {
     ctx.fillStyle = "#475569";
-    ctx.font = `600 23px ${FONT_STACK}`;
-    ctx.fillText(`Nearest Hospital: ${state.nearestHospital.trim()}`, 44, 532);
+    ctx.font = `600 21px ${FONT_STACK}`;
+    ctx.fillText(`${insurer.claimsEmail ? "Claims Email" : "Claims Portal"}: ${claimsContact}`, 44, 532);
   }
 
   // Amber Anti-Fake-Card Warning Bar
@@ -337,10 +340,14 @@ export function drawWalletBackToCanvas(canvas, state, insurer) {
     }
   }
 
-  if (state.backupContact.trim() && y < H - 84) {
-    ctx.fillStyle = "#475569";
-    ctx.font = `700 24px ${FONT_STACK}`;
-    ctx.fillText(`Backup Family Contact: ${state.backupContact.trim()}`, 44, H - 82);
+  const backPortalHost = insurer.claimsPortal ? insurer.claimsPortal.replace(/^https?:\/\//, "").replace(/\/$/, "") : "";
+  const backContact = insurer.claimsEmail || backPortalHost;
+  if (y < H - 84) {
+    ctx.fillStyle = "#1B4D6E";
+    ctx.font = `700 22px ${FONT_STACK}`;
+    const lineParts = [`24/7 Phone: ${insurer.tollFree}`];
+    if (backContact) lineParts.push(`${insurer.claimsEmail ? "Email" : "Portal"}: ${backContact}`);
+    ctx.fillText(lineParts.join("  •  "), 44, H - 82);
   }
 
   // Footer strip
@@ -349,8 +356,8 @@ export function drawWalletBackToCanvas(canvas, state, insurer) {
   ctx.fillStyle = "#F59E0B";
   ctx.fillRect(0, H - 56, W, 2);
   ctx.fillStyle = "#92400E";
-  ctx.font = `700 20px ${FONT_STACK}`;
-  ctx.fillText("NOT PROOF OF INSURANCE  •  Reference card by BuyTravelInsurance.ca  •  (249) 444-0202", 44, H - 20);
+  ctx.font = `700 18px ${FONT_STACK}`;
+  ctx.fillText("NOT PROOF OF INSURANCE • BuyTravelInsurance.ca • (249) 444-0202 • support@buytravelinsurance.ca", 44, H - 20);
 
   return canvas;
 }
@@ -452,7 +459,7 @@ export function drawLockscreenToCanvas(canvas, state, insurer) {
   drawInfoBox(
     CARD_COPY.en.parentLabel,
     state.parentName.trim() || "—",
-    state.nearestHospital.trim() ? `Nearest Hospital: ${state.nearestHospital.trim()}` : "",
+    "",
     { big: true }
   );
 
@@ -462,7 +469,7 @@ export function drawLockscreenToCanvas(canvas, state, insurer) {
   drawInfoBox(
     CARD_COPY.en.contactLabel,
     contactLine || "—",
-    state.backupContact.trim() ? `Backup: ${state.backupContact.trim()}` : "",
+    "",
     { maxLines: 2 }
   );
 
@@ -473,10 +480,17 @@ export function drawLockscreenToCanvas(canvas, state, insurer) {
     { maxLines: 2 }
   );
 
+  const lockPortalHost = insurer.claimsPortal ? insurer.claimsPortal.replace(/^https?:\/\//, "").replace(/\/$/, "") : "";
+  const lockClaimsLine = insurer.claimsEmail
+    ? `Claims Email: ${insurer.claimsEmail}`
+    : lockPortalHost
+      ? `Claims Portal: ${lockPortalHost}`
+      : "";
   const policySummary = [
     insurer.name,
     state.policyNumber.trim() ? `Policy ${state.policyNumber.trim()}` : "",
     state.expiryDate ? `Valid ${formatExpiry(state.expiryDate)}` : "",
+    lockClaimsLine,
   ]
     .filter(Boolean)
     .join("  •  ");
@@ -521,9 +535,9 @@ export function drawLockscreenToCanvas(canvas, state, insurer) {
   }
 
   ctx.fillStyle = "#92400E";
-  ctx.font = `700 21px ${FONT_STACK}`;
+  ctx.font = `700 18px ${FONT_STACK}`;
   ctx.textAlign = "center";
-  ctx.fillText("NOT PROOF OF INSURANCE • Free family card by BuyTravelInsurance.ca • (249) 444-0202", W / 2, H - 46);
+  ctx.fillText("NOT PROOF OF INSURANCE • BuyTravelInsurance.ca • (249) 444-0202 • support@buytravelinsurance.ca", W / 2, H - 46);
   ctx.textAlign = "left";
 
   return canvas;

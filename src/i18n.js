@@ -3,10 +3,9 @@
  * Designed for calm, instant readability by visiting parents and Canadian paramedics.
  */
 export const LANG_MODES = [
+  { id: "en", label: "English" },
   { id: "en-pa", label: "EN + ਪੰਜਾਬੀ" },
   { id: "en-hi", label: "EN + हिन्दी" },
-  { id: "all", label: "EN + ਪੰਜਾਬੀ + हिन्दी" },
-  { id: "en", label: "English only" },
 ];
 
 export const CARD_COPY = {
@@ -50,13 +49,11 @@ export const CARD_COPY = {
 };
 
 export const EMPTY_FAMILY = {
-  langMode: "en-pa",
+  langMode: "en",
   parentName: "",
   contactName: "",
   contactPhone: "",
-  backupContact: "",
   canadaAddress: "",
-  nearestHospital: "",
   insurerId: "rimi",
   policyNumber: "",
   expiryDate: "",

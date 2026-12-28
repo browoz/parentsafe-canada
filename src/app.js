@@ -18,14 +18,19 @@ const el = {
   parent: document.getElementById("f-parent"),
   contactName: document.getElementById("f-contact-name"),
   contactPhone: document.getElementById("f-contact-phone"),
-  backup: document.getElementById("f-backup"),
   address: document.getElementById("f-address"),
-  hospital: document.getElementById("f-hospital"),
   insurer: document.getElementById("f-insurer"),
   policy: document.getElementById("f-policy"),
   expiry: document.getElementById("f-expiry"),
   calloutName: document.getElementById("callout-name"),
   calloutPhone: document.getElementById("callout-phone"),
+  calloutCollectRow: document.getElementById("callout-collect-row"),
+  calloutCollect: document.getElementById("callout-collect"),
+  calloutEmailRow: document.getElementById("callout-email-row"),
+  calloutEmailLabel: document.getElementById("callout-email-label"),
+  calloutEmailLink: document.getElementById("callout-email-link"),
+  btnCopyPhone: document.getElementById("btn-copy-phone"),
+  btnCopyEmail: document.getElementById("btn-copy-email"),
   calloutRule: document.getElementById("callout-rule"),
   noCoverageNote: document.getElementById("no-coverage-note"),
   tabPass: document.getElementById("tab-pass"),
@@ -55,6 +60,28 @@ function showToast(msg) {
   el.statusToast.textContent = msg;
 }
 
+async function copyText(text, label) {
+  if (!text) return;
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "absolute";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    showToast(`Copied ${label}`);
+  } catch {
+    showToast(`Select and copy: ${text}`);
+  }
+}
+
 const stage3d = createParentSafe3DStage(el.stageBox);
 
 function populateInsurers() {
@@ -72,7 +99,7 @@ function renderLangButtons() {
   ).join("");
   el.langBar.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      state.langMode = btn.getAttribute("data-lang") || "en-pa";
+      state.langMode = btn.getAttribute("data-lang") || "en";
       renderLangButtons();
       renderAll(true);
     });
@@ -83,9 +110,7 @@ function syncInputsFromState() {
   el.parent.value = state.parentName;
   el.contactName.value = state.contactName;
   el.contactPhone.value = state.contactPhone;
-  el.backup.value = state.backupContact;
   el.address.value = state.canadaAddress;
-  el.hospital.value = state.nearestHospital;
   el.insurer.value = state.insurerId;
   el.policy.value = state.policyNumber;
   el.expiry.value = state.expiryDate;
@@ -123,6 +148,8 @@ function renderPrintSheet(insurer) {
   const addrDisplay = state.canadaAddress.trim() || "—";
   const policyDisplay = state.policyNumber.trim() || "—";
   const expDisplay = state.expiryDate ? formatExpiry(state.expiryDate) : "—";
+  const portalHost = insurer.claimsPortal ? insurer.claimsPortal.replace(/^https?:\/\//, "").replace(/\/$/, "") : "";
+  const claimsText = insurer.claimsEmail || portalHost || "—";
 
   el.printSheet.innerHTML = `
     <p class="print-instructions"><strong>PERSONAL EMERGENCY REFERENCE ONLY — NOT PROOF OF INSURANCE.</strong> Cut along the outer dashed border, fold in half along the centre line, and keep alongside your official insurer certificate.</p>
@@ -133,10 +160,9 @@ function renderPrintSheet(insurer) {
         <div class="print-body">
           <div class="print-strong">${esc(parentDisplay)}</div>
           <div><strong>Family:</strong> ${esc(contactDisplay)}</div>
-          ${state.backupContact.trim() ? `<div><strong>Backup:</strong> ${esc(state.backupContact.trim())}</div>` : ""}
           <div><strong>Address:</strong> ${esc(addrDisplay)}</div>
-          ${state.nearestHospital.trim() ? `<div><strong>Hospital:</strong> ${esc(state.nearestHospital.trim())}</div>` : ""}
           <div><strong>Policy:</strong> ${esc(policyDisplay)} (Valid until ${esc(expDisplay)})</div>
+          <div><strong>${insurer.claimsEmail ? "Claims Email" : "Claims Portal"}:</strong> ${esc(claimsText)}</div>
         </div>
         <div class="print-hotline">24/7 ${esc(insurer.name)}: ${esc(insurer.tollFree)}</div>
       </div>
@@ -144,27 +170,70 @@ function renderPrintSheet(insurer) {
         <div class="print-not-proof">PERSONAL REFERENCE ONLY — NOT PROOF OF INSURANCE</div>
         <div class="print-head-ink">EMERGENCY STEPS • PARENT GUIDE</div>
         <div class="print-body">
-          ${state.langMode === "en-pa" || state.langMode === "all" ? `<div><strong>${esc(CARD_COPY.pa.showNurse)}</strong><br/>${esc(CARD_COPY.pa.dial911)}</div>` : ""}
-          ${state.langMode === "en-hi" || state.langMode === "all" ? `<div><strong>${esc(CARD_COPY.hi.showNurse)}</strong><br/>${esc(CARD_COPY.hi.dial911)}</div>` : ""}
+          ${state.langMode === "en-pa" ? `<div><strong>${esc(CARD_COPY.pa.showNurse)}</strong><br/>${esc(CARD_COPY.pa.dial911)}</div>` : ""}
+          ${state.langMode === "en-hi" ? `<div><strong>${esc(CARD_COPY.hi.showNurse)}</strong><br/>${esc(CARD_COPY.hi.dial911)}</div>` : ""}
           <div>${CARD_COPY.en.steps.map((s) => esc(s)).join("<br/>")}</div>
-          <div><strong>Collect:</strong> ${esc(insurer.collect || insurer.tollFree)} • BuyTravelInsurance.ca • (249) 444-0202</div>
+          <div><strong>Collect:</strong> ${esc(insurer.collect || insurer.tollFree)}</div>
+          <div><strong>Advisor:</strong> BuyTravelInsurance.ca • (249) 444-0202 • support@buytravelinsurance.ca</div>
         </div>
       </div>
     </div>`;
 }
 
-function renderAll(pulse = false) {
-  const insurer = getInsurerById(state.insurerId);
+function updateCallout(insurer) {
   el.calloutName.textContent = `${insurer.name} (${insurer.assistanceName})`;
+  const phoneDigits = String(insurer.tollFree || "").replace(/[^0-9+]/g, "");
+  const isRealPhone = phoneDigits.replace(/\D/g, "").length >= 7;
+
   el.calloutPhone.textContent = insurer.tollFree;
+  if (isRealPhone) {
+    el.calloutPhone.href = `tel:${phoneDigits}`;
+    el.btnCopyPhone.hidden = false;
+  } else {
+    el.calloutPhone.removeAttribute("href");
+    el.btnCopyPhone.hidden = true;
+  }
+
+  if (insurer.collect && insurer.collect !== insurer.tollFree) {
+    el.calloutCollect.textContent = insurer.collect;
+    el.calloutCollectRow.hidden = false;
+  } else {
+    el.calloutCollectRow.hidden = true;
+  }
+
+  const portalHost = insurer.claimsPortal ? insurer.claimsPortal.replace(/^https?:\/\//, "").replace(/\/$/, "") : "";
+  if (insurer.claimsEmail) {
+    el.calloutEmailLabel.textContent = "Claims Email";
+    el.calloutEmailLink.textContent = insurer.claimsEmail;
+    el.calloutEmailLink.href = `mailto:${insurer.claimsEmail}`;
+    el.calloutEmailLink.removeAttribute("target");
+    el.calloutEmailRow.hidden = false;
+    el.btnCopyEmail.hidden = false;
+  } else if (insurer.claimsPortal) {
+    el.calloutEmailLabel.textContent = "Claims Portal";
+    el.calloutEmailLink.textContent = portalHost;
+    el.calloutEmailLink.href = insurer.claimsPortal;
+    el.calloutEmailLink.target = "_blank";
+    el.calloutEmailLink.rel = "noopener";
+    el.calloutEmailRow.hidden = false;
+    el.btnCopyEmail.hidden = false;
+  } else {
+    el.calloutEmailRow.hidden = true;
+    el.btnCopyEmail.hidden = true;
+  }
+
   el.calloutRule.textContent = insurer.callRule;
   el.noCoverageNote.hidden = insurer.id !== "none";
+}
 
+function renderAll(pulse = false) {
+  const insurer = getInsurerById(state.insurerId);
+  updateCallout(insurer);
   syncExportButtons();
   renderPrintSheet(insurer);
 
   const pageUrl = window.location.origin + window.location.pathname;
-  const shareText = `Make a free bilingual (English, Punjabi, Hindi) emergency lockscreen and wallet reminder card for parents visiting Canada — free tool by BuyTravelInsurance.ca: ${pageUrl}`;
+  const shareText = `Look up 24/7 Canadian travel insurer emergency numbers and make a free bilingual lockscreen reminder card — by BuyTravelInsurance.ca: ${pageUrl}`;
   el.btnShareWa.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
 
   stage3d.updateTextures(state, insurer, pulse);
@@ -184,9 +253,7 @@ function bindEvents() {
     [el.parent, "parentName", false],
     [el.contactName, "contactName", false],
     [el.contactPhone, "contactPhone", false],
-    [el.backup, "backupContact", false],
     [el.address, "canadaAddress", false],
-    [el.hospital, "nearestHospital", false],
     [el.insurer, "insurerId", true],
     [el.policy, "policyNumber", false],
     [el.expiry, "expiryDate", false],
@@ -199,6 +266,17 @@ function bindEvents() {
       renderAll(pulse);
     });
   }
+
+  el.btnCopyPhone.addEventListener("click", () => {
+    const insurer = getInsurerById(state.insurerId);
+    copyText(insurer.tollFree, insurer.tollFree);
+  });
+
+  el.btnCopyEmail.addEventListener("click", () => {
+    const insurer = getInsurerById(state.insurerId);
+    const val = insurer.claimsEmail || insurer.claimsPortal;
+    copyText(val, val);
+  });
 
   el.tabPass.addEventListener("click", () => setMode("pass"));
   el.tabPhone.addEventListener("click", () => setMode("phone"));
@@ -233,8 +311,8 @@ function bindEvents() {
     showToast("Rendering retina lockscreen PNG...");
     const insurer = getInsurerById(state.insurerId);
     const canvas = await renderLockscreenCanvas(state, insurer);
-    triggerCanvasDownload(canvas, "parentsafe-canada-lockscreen.png");
-    showToast("Downloaded parentsafe-canada-lockscreen.png (1170 x 2532 px).");
+    triggerCanvasDownload(canvas, "buytravelinsurance-emergency-lockscreen.png");
+    showToast("Downloaded buytravelinsurance-emergency-lockscreen.png (1170 x 2532 px).");
   });
 
   el.btnDlWallet.addEventListener("click", async () => {
@@ -242,8 +320,8 @@ function bindEvents() {
     showToast("Rendering printable wallet card PNG...");
     const insurer = getInsurerById(state.insurerId);
     const canvas = await renderWalletCardCanvas(state, insurer);
-    triggerCanvasDownload(canvas, "parentsafe-canada-wallet-card.png");
-    showToast("Downloaded parentsafe-canada-wallet-card.png (Front + Back).");
+    triggerCanvasDownload(canvas, "buytravelinsurance-emergency-wallet-card.png");
+    showToast("Downloaded buytravelinsurance-emergency-wallet-card.png (Front + Back).");
   });
 
   el.btnPrint.addEventListener("click", () => {
@@ -255,14 +333,13 @@ function bindEvents() {
   window.addEventListener("beforeunload", () => stage3d.dispose());
 }
 
-// Coordinated GSAP UI entrance respecting prefers-reduced-motion
 const mm = gsap.matchMedia();
 mm.add("(prefers-reduced-motion: no-preference)", () => {
   gsap.from(".gs-reveal", {
-    y: 16,
+    y: 14,
     autoAlpha: 0,
-    duration: 0.65,
-    stagger: 0.08,
+    duration: 0.55,
+    stagger: 0.06,
     ease: "power3.out",
     clearProps: "transform,opacity,visibility",
   });
@@ -274,7 +351,6 @@ bindEvents();
 stage3d.playIntro();
 renderAll(false);
 
-// Silently refresh 3D CanvasTextures once Google Fonts (Gurmukhi/Devanagari/Plus Jakarta Sans) finish loading
 if (typeof document !== "undefined" && document.fonts && document.fonts.ready) {
   document.fonts.ready.then(() => renderAll(false));
 }
