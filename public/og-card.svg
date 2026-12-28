@@ -1,38 +1,45 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
-  <rect width="1200" height="630" fill="#F8F9FA"/>
-  <rect x="0" y="0" width="1200" height="14" fill="#C8102E"/>
-  <!-- Left Editorial Column -->
-  <rect x="72" y="84" width="56" height="56" rx="14" fill="#C8102E"/>
-  <path d="M95 97h10v10h10v10h-10v10H95v-10H85v-10h10V97z" fill="#FFFFFF"/>
-  <text x="144" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" fill="#0F172A">ParentSafe Canada</text>
+  <rect width="1200" height="630" fill="#F4F2ED"/>
+  <rect x="0" y="0" width="1200" height="14" fill="#1B4D6E"/>
+  <rect x="0" y="616" width="1200" height="14" fill="#B80D29"/>
 
-  <text x="72" y="224" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" fill="#0F172A">Emergency card for</text>
-  <text x="72" y="284" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="800" fill="#C8102E">parents visiting Canada</text>
+  <g transform="translate(76, 86) scale(0.14)">
+    <path d="M256 32L452 88V248C452 368 368 436 256 480C144 436 60 368 60 248V88L256 32Z" fill="#0A1F38"/>
+    <path d="M256 100L404 248V304L256 188L108 304V248L256 100Z" fill="#FFFFFF"/>
+    <path d="M256 224L372 340L338 374L256 292L174 374L140 340L256 224Z" fill="#3B9AE1"/>
+    <path d="M256 334L306 384L256 434L206 384L256 334Z" fill="#D92D20"/>
+  </g>
+  <text x="164" y="128" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="700" fill="#181F29">Buy Travel Insurance Canada</text>
+  <text x="164" y="158" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="500" fill="#5C6775">FSRA Ontario #24229985 • (249) 444-0202</text>
 
-  <text x="72" y="360" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="500" fill="#475569">English • Punjabi • Hindi lockscreen &amp; wallet card</text>
-  <text x="72" y="398" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="500" fill="#475569">Auto-fills 15+ Canadian 24/7 travel insurer hotlines</text>
+  <text x="76" y="256" font-family="Georgia, serif" font-size="54" font-weight="400" fill="#181F29">Travel Insurance</text>
+  <text x="76" y="320" font-family="Georgia, serif" font-size="54" font-weight="400" fill="#1B4D6E">Emergency Contacts</text>
+  <text x="76" y="384" font-family="Georgia, serif" font-size="54" font-weight="400" fill="#181F29">in Canada</text>
 
-  <rect x="72" y="454" width="290" height="54" rx="27" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="2"/>
-  <circle cx="104" cy="481" r="7" fill="#16A34A"/>
-  <text x="122" y="489" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#166534">100% Browser-Private</text>
+  <text x="76" y="452" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="500" fill="#424E5E">Verified 24/7 assistance hotlines and claims instructions</text>
+  <text x="76" y="490" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="500" fill="#424E5E">Free English • ਪੰਜਾਬੀ • हिन्दी emergency reference cards</text>
 
-  <text x="72" y="568" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="600" fill="#64748B">Free family gift by BuyTravelInsurance.ca</text>
+  <rect x="76" y="528" width="320" height="48" rx="24" fill="#DCFCE7" stroke="#86EFAC" stroke-width="2"/>
+  <text x="236" y="559" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#166534">100% Browser-Private Utility</text>
 
-  <!-- Right Emergency Pass Card Preview -->
-  <rect x="716" y="72" width="420" height="486" rx="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
-  <path d="M716 100c0-15.464 12.536-28 28-28h364c15.464 0 28 12.536 28 28v76H716v-76z" fill="#C8102E"/>
-  <text x="748" y="136" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">EMERGENCY PASS</text>
-  <rect x="992" y="106" width="116" height="42" rx="21" fill="#FFFFFF"/>
-  <text x="1050" y="134" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#C8102E">DIAL 911</text>
+  <rect x="772" y="102" width="352" height="426" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+  <rect x="772" y="102" width="352" height="82" rx="18" fill="#B80D29"/>
+  <rect x="772" y="148" width="352" height="36" fill="#B80D29"/>
+  <text x="802" y="152" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#FFFFFF">EMERGENCY CARD</text>
+  <rect x="1008" y="124" width="90" height="38" rx="19" fill="#FFFFFF"/>
+  <text x="1053" y="149" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#B80D29">DIAL 911</text>
 
-  <text x="748" y="220" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#64748B">VISITING PARENT</text>
-  <text x="748" y="256" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="800" fill="#0F172A">Gurmeet Kaur Gill</text>
+  <rect x="802" y="214" width="292" height="58" rx="10" fill="#F4F2ED" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="820" y="238" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#5C6775">VISITING PARENT</text>
+  <text x="820" y="261" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#181F29">Enter name in your browser</text>
 
-  <text x="748" y="308" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#64748B">CANADIAN FAMILY CONTACT</text>
-  <text x="748" y="340" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#0F172A">Harpreet Gill • (249) 555-0148</text>
+  <rect x="802" y="288" width="292" height="58" rx="10" fill="#F4F2ED" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="820" y="312" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#5C6775">24/7 INSURER HOTLINE</text>
+  <text x="820" y="335" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#B80D29">15 Canadian insurers verified</text>
 
-  <rect x="744" y="378" width="364" height="146" rx="16" fill="#FEF2F2" stroke="#FECACA" stroke-width="2"/>
-  <text x="768" y="416" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#9B0C23">24/7 INSURER ASSISTANCE</text>
-  <text x="768" y="458" font-family="system-ui, -apple-system, sans-serif" font-size="30" font-weight="800" fill="#C8102E">+1-855-471-4321</text>
-  <text x="768" y="498" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600" fill="#0F172A">RIMI Secure Travel • Policy SV-849201</text>
+  <rect x="802" y="362" width="292" height="84" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+  <text x="948" y="396" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#78350F">PERSONAL REFERENCE ONLY</text>
+  <text x="948" y="422" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#92400E">Not official proof of insurance</text>
+
+  <text x="948" y="492" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1B4D6E">English • ਪੰਜਾਬੀ • हिन्दी</text>
 </svg>

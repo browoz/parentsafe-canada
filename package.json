@@ -1,12 +1,13 @@
 {
   "name": "parentsafe-canada",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Free 100% browser-private bilingual (English, Punjabi, Hindi) emergency lockscreen and wallet card generator for parents visiting Canada.",
+  "description": "Free 100% browser-private multilingual (English, Punjabi, Hindi) Canadian travel insurance emergency contacts directory and emergency reference card utility.",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "generate": "node scripts/generate-pages.mjs",
+    "dev": "node scripts/generate-pages.mjs && vite",
+    "build": "node scripts/generate-pages.mjs && vite build",
     "start": "node server.js",
     "preview": "vite preview --port 4173",
     "test": "node --test tests/parentsafe.test.mjs",

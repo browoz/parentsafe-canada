@@ -5,9 +5,14 @@ Dockerfile
 nginx.conf
 deploy-gcp.ps1
 tests/
+scripts/
 node_modules/
 src/
 public/
+pa/
+hi/
+index.html
+404.html
 *.md
 LICENSE
 vite.config.js

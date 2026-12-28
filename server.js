@@ -4,6 +4,7 @@ import path from "node:path";
 import zlib from "node:zlib";
 
 const DIST_DIR = path.resolve(import.meta.dirname, "dist");
+const NOT_FOUND_FILE = path.join(DIST_DIR, "404.html");
 const PORT = Number(process.env.PORT || 8080);
 const HOST = "0.0.0.0";
 
@@ -13,6 +14,7 @@ const MIME_TYPES = {
   ".mjs": "application/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".xml": "application/xml; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".jpg": "image/jpeg",
@@ -29,6 +31,7 @@ const COMPRESSIBLE = new Set([
   ".mjs",
   ".css",
   ".json",
+  ".xml",
   ".svg",
   ".txt",
 ]);
@@ -42,40 +45,61 @@ const SECURITY_HEADERS = {
     "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self';",
 };
 
+const REDIRECTS = new Map([
+  ["/index.html", "/"],
+  ["/pa", "/pa/"],
+  ["/pa/index.html", "/pa/"],
+  ["/hi", "/hi/"],
+  ["/hi/index.html", "/hi/"],
+]);
+
+function sendBuffer(req, res, statusCode, ext, data, cacheControl, extraHeaders = {}) {
+  const headers = {
+    ...SECURITY_HEADERS,
+    ...extraHeaders,
+    "Content-Type": MIME_TYPES[ext] || "application/octet-stream",
+    "Cache-Control": cacheControl,
+  };
+
+  const acceptEncoding = String(req.headers["accept-encoding"] || "");
+  if (COMPRESSIBLE.has(ext) && /\bgzip\b/i.test(acceptEncoding)) {
+    const zipped = zlib.gzipSync(data);
+    headers["Content-Encoding"] = "gzip";
+    headers["Vary"] = "Accept-Encoding";
+    headers["Content-Length"] = String(zipped.length);
+    res.writeHead(statusCode, headers);
+    res.end(req.method === "HEAD" ? undefined : zipped);
+    return;
+  }
+
+  headers["Content-Length"] = String(data.length);
+  res.writeHead(statusCode, headers);
+  res.end(req.method === "HEAD" ? undefined : data);
+}
+
+function send404(req, res) {
+  fs.readFile(NOT_FOUND_FILE, (err, data) => {
+    const extra = { "X-Robots-Tag": "noindex, nofollow" };
+    if (err) {
+      sendBuffer(req, res, 404, ".txt", Buffer.from("404 Not Found\n"), "no-cache", extra);
+      return;
+    }
+    sendBuffer(req, res, 404, ".html", data, "no-cache", extra);
+  });
+}
+
 function sendFile(req, res, filePath, reqPath) {
   const ext = path.extname(filePath).toLowerCase();
-  const contentType = MIME_TYPES[ext] || "application/octet-stream";
   const cacheControl = reqPath.startsWith("/assets/")
     ? "public, max-age=31536000, immutable"
     : "no-cache";
 
   fs.readFile(filePath, (err, data) => {
     if (err) {
-      res.writeHead(404, { ...SECURITY_HEADERS, "Content-Type": "text/plain; charset=utf-8" });
-      res.end("Not Found");
+      send404(req, res);
       return;
     }
-
-    const headers = {
-      ...SECURITY_HEADERS,
-      "Content-Type": contentType,
-      "Cache-Control": cacheControl,
-    };
-
-    const acceptEncoding = String(req.headers["accept-encoding"] || "");
-    if (COMPRESSIBLE.has(ext) && /\bgzip\b/i.test(acceptEncoding)) {
-      const zipped = zlib.gzipSync(data);
-      headers["Content-Encoding"] = "gzip";
-      headers["Vary"] = "Accept-Encoding";
-      headers["Content-Length"] = String(zipped.length);
-      res.writeHead(200, headers);
-      res.end(req.method === "HEAD" ? undefined : zipped);
-      return;
-    }
-
-    headers["Content-Length"] = String(data.length);
-    res.writeHead(200, headers);
-    res.end(req.method === "HEAD" ? undefined : data);
+    sendBuffer(req, res, 200, ext, data, cacheControl);
   });
 }
 
@@ -90,8 +114,20 @@ const server = http.createServer((req, res) => {
   try {
     pathname = decodeURIComponent(new URL(req.url || "/", "http://localhost").pathname);
   } catch {
-    res.writeHead(400, SECURITY_HEADERS);
+    res.writeHead(400, { ...SECURITY_HEADERS, "Content-Type": "text/plain; charset=utf-8" });
     res.end("Bad Request");
+    return;
+  }
+
+  // Canonical redirects for duplicate index.html paths and missing trailing slashes
+  const target = REDIRECTS.get(pathname);
+  if (target) {
+    res.writeHead(301, {
+      ...SECURITY_HEADERS,
+      Location: target,
+      "Cache-Control": "public, max-age=3600",
+    });
+    res.end();
     return;
   }
 
@@ -100,11 +136,16 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  if (pathname === "/404.html") {
+    send404(req, res);
+    return;
+  }
+
   const normalized = path.normalize(pathname).replace(/^(\.\.[/\\])+/, "");
   const candidate = path.resolve(DIST_DIR, "." + path.sep + normalized);
 
   if (!candidate.startsWith(DIST_DIR + path.sep)) {
-    res.writeHead(403, SECURITY_HEADERS);
+    res.writeHead(403, { ...SECURITY_HEADERS, "Content-Type": "text/plain; charset=utf-8" });
     res.end("Forbidden");
     return;
   }
@@ -115,13 +156,22 @@ const server = http.createServer((req, res) => {
       return;
     }
     if (!err && stat.isDirectory()) {
+      if (!pathname.endsWith("/")) {
+        res.writeHead(301, {
+          ...SECURITY_HEADERS,
+          Location: `${pathname}/`,
+          "Cache-Control": "public, max-age=3600",
+        });
+        res.end();
+        return;
+      }
       const idx = path.join(candidate, "index.html");
       if (fs.existsSync(idx)) {
         sendFile(req, res, idx, pathname);
         return;
       }
     }
-    sendFile(req, res, path.join(DIST_DIR, "index.html"), "/index.html");
+    send404(req, res);
   });
 });
 
